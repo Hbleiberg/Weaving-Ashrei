@@ -2,6 +2,8 @@
 
 An interactive study of Ashrei (Psalm 145 with its liturgical frame) as a woven text. It takes two figures, and the ways of praying the psalm described around them, from David R. Blumenthal's essay ["Praying Ashrei: Meditations on Psalm 145"](http://davidblumenthal.org/AshreiArticle.html) and turns them into things you can hover, tap, play and turn.
 
+**Live page:** <https://hbleiberg.github.io/Weaving-Ashrei/>
+
 The whole project is one file, `index.html`. There is no build step and nothing to install.
 
 ## The four views
