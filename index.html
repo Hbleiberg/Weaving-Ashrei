@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weaving Ashrei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{ /* Plan: the Hebrew book face is the figure itself; a quiet sans carries the apparatus. Flax ground, ink text, eight dyed threads. One reading column of two figures beside a sticky reader card. */
+  --ground:#f2f1ec; --card:#faf9f6; --ink:#1b1c20; --muted:#63625c; --rule:#d7d4c9; --accent:#3d42c2; --tlo:.64;
+  --d1:#3d42c2; --d2:#bc5f70; --d3:#856c11; --d4:#3ba71a; --d5:#8f63f6; --d6:#209db1; --d7:#932601; --d8:#9e167f;
+  --he:"Frank Ruhl Libre","David Libre","Noto Serif Hebrew","Times New Roman",serif; --ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; color-scheme:light }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --ground:#14161c; --card:#1b1e26; --ink:#ecebe5; --muted:#a3a29a; --rule:#30343f; --accent:#9fb0ff; --tlo:.92; --d1:#1760ee; --d2:#d77787; --d3:#b08e00; --d4:#17754e; --d5:#9f7efb; --d6:#33a9be; --d7:#c03809; --d8:#c2209d; color-scheme:dark } }
+:root[data-theme="dark"]{ --ground:#14161c; --card:#1b1e26; --ink:#ecebe5; --muted:#a3a29a; --rule:#30343f; --accent:#9fb0ff; --tlo:.92; --d1:#1760ee; --d2:#d77787; --d3:#b08e00; --d4:#17754e; --d5:#9f7efb; --d6:#33a9be; --d7:#c03809; --d8:#c2209d; color-scheme:dark }
+*{box-sizing:border-box} [hidden]{display:none!important} html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink); font:400 15.5px/1.55 var(--ui)}
+:lang(he){font-family:var(--he)} a{color:inherit; text-underline-offset:2px}
+[data-h="1"]{--rc:var(--d1)} [data-h="2"]{--rc:var(--d2)} [data-h="3"]{--rc:var(--d3)} [data-h="4"]{--rc:var(--d4)} [data-h="5"]{--rc:var(--d5)} [data-h="6"]{--rc:var(--d6)} [data-h="7"]{--rc:var(--d7)} [data-h="8"]{--rc:var(--d8)}
+.thr{fill:none; stroke:var(--rc); stroke-linecap:round} .thr.t2{stroke-dasharray:6 4} .thr.t3{stroke-dasharray:.01 5}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<style>
+.page{max-width:1068px; margin:0 auto; padding:26px 20px 0}
+.mast{display:flex; align-items:flex-end; justify-content:space-between; gap:28px; padding-bottom:20px; border-bottom:1px solid var(--rule)}
+.mast h1{margin:0 0 10px; font:500 clamp(31px,5vw,44px)/1.04 var(--he); letter-spacing:-.012em; text-wrap:balance}
+.mast .dek{margin:0; max-width:58ch; color:var(--muted)}
+.mast .big{margin:0 0 -5px; flex:none; font:800 clamp(54px,9.5vw,92px)/.82 var(--he)}
+@media (max-width:640px){ .mast{flex-direction:column-reverse; align-items:stretch; gap:14px} }
+</style>
+<header class="mast">
+  <div>
+    <h1>Weaving Ashrei</h1>
+    <p class="dek">Two figures and two further meditations from David R. Blumenthal’s “Praying Ashrei,” made interactive. One follows each repeated word through the prayer. One lays its 24 lines as warp and weft. One coils them into a spiral, and one winds the weave into a sphere around you.</p>
+  </div>
+  <p class="big" lang="he" dir="rtl" aria-hidden="true">אשרי</p>
+</header>
+
+<div class="layout">
+<main>
+
+<style>
+.layout{display:block}
+@media (min-width:980px){ .layout{display:grid; grid-template-columns:minmax(0,640px) minmax(270px,1fr); column-gap:44px; align-items:start} }
+@media (max-width:979px){ main{max-width:680px; margin:0 auto} }
+.sec{padding-top:32px}
+.kick{margin:0 0 8px; font:500 11.5px/1 var(--ui); letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.sec h2{margin:0 0 8px; font:500 27px/1.1 var(--he)}
+.lede{margin:0 0 16px; max-width:64ch}
+.bar{display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; margin:0 0 14px}
+.play{display:inline-flex; align-items:center; gap:9px; padding:9px 14px 9px 13px; border:1px solid var(--ink); border-radius:8px; background:var(--ink); color:var(--ground); font:500 14px/1 var(--ui); cursor:pointer}
+.play .ico{width:0; height:0; border-style:solid; border-width:5px 0 5px 8px; border-color:transparent transparent transparent currentColor}
+.play[aria-pressed="true"] .ico{width:9px; height:10px; border-width:0 3px; border-color:currentColor}
+.bar input[type=range]{flex:1 1 150px; min-width:120px; margin:0; accent-color:var(--accent)}
+.bar output{min-width:13ch; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+.ghost{display:none; padding:8px 11px; border:1px solid var(--rule); border-radius:8px; background:transparent; color:var(--ink); font:500 13px/1 var(--ui); cursor:pointer}
+.rail{display:flex; flex-wrap:wrap; gap:6px}
+.chip{display:inline-flex; align-items:center; gap:6px; flex:none; padding:3px 9px 3px 8px; border:1px solid var(--rule); border-radius:999px; background:transparent; color:var(--ink); font:400 12.5px/1 var(--ui); cursor:pointer; transition:background-color .15s,border-color .15s}
+.chip .he{font:500 17px/1.25 var(--he)} .chip .n{color:var(--muted); font-variant-numeric:tabular-nums}
+.chip:hover,.chip.hov{border-color:var(--rc)}
+.chip[aria-pressed="true"]{border-color:var(--rc); background:color-mix(in srgb,var(--rc) 20%,var(--card))}
+.key{width:18px; height:8px; flex:none} .key .thr{stroke-width:2} .key .thr.t3{stroke-width:2.6; stroke-dasharray:.01 4.4}
+.rail.inline{flex-wrap:nowrap; overflow-x:auto; margin:0 -20px 12px; padding:0 20px 8px; scrollbar-width:thin}
+@media (min-width:980px){ .rail.inline{display:none} }
+</style>
+<section class="sec" id="threads" aria-labelledby="h-threads">
+  <p class="kick">After figure 3</p>
+  <h2 id="h-threads">Threads</h2>
+  <p class="lede">One of Blumenthal’s ways to pray the psalm is to recite it slowly and connect each root word with its other occurrences. Each thread here ties a word to the next place its root returns. Hover or tap a word, a thread or a root to follow it alone. Tap again to let it go.</p>
+  <div class="bar">
+    <button class="play" id="tPlay" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="tPlayLbl">Recite slowly</span></button>
+    <label class="vh" for="tRange">Words recited so far</label>
+    <input type="range" id="tRange" min="0" max="171" step="1" value="171">
+    <output id="tOut" for="tRange">All 24 lines</output>
+  </div>
+  <div class="rail inline" data-rail role="group" aria-label="Repeated roots"></div>
+
+  <style>
+  .fig{margin:0}
+  .fig figcaption{margin-top:12px; max-width:64ch; font-size:13px; color:var(--muted)}
+  .fig figcaption .key{vertical-align:middle; margin-inline-end:3px; --rc:var(--ink)}
+  @media (min-width:980px){ .fig figcaption .narrow{display:none} }
+  .pw{position:relative; container-type:inline-size}
+  .web{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible}
+  .web.back{z-index:0} .web.front{z-index:2; pointer-events:none}
+  .web .thr{stroke-width:1.6; opacity:.86; pointer-events:none; transition:opacity .18s}
+  .web .thr.t3{stroke-width:2.2}
+  .web.back.dimmed .thr{opacity:.1} .web.back.dimmed .thr.on{opacity:0}
+  .web.front .thr{stroke-width:2.5; opacity:.96} .web.front .thr.t2{stroke-dasharray:9 5} .web.front .thr.t3{stroke-width:3.3; stroke-dasharray:.01 6.5}
+  .web .thr.enter{animation:thin .6s ease-out}
+  @keyframes thin{from{opacity:0}}
+  .web .hit{fill:none; stroke:transparent; stroke-width:11; pointer-events:stroke; cursor:pointer}
+  .psalm{position:relative; z-index:1; pointer-events:none; padding:.45em .9em .55em 0; font:500 clamp(11px,4.1cqw,23px)/1.92 var(--he); word-spacing:.08em}
+  .ln{position:relative; margin:0; white-space:nowrap}
+  .ln.gapa{margin-bottom:.45em} .ln.gapb{margin-top:.45em}
+  .w{pointer-events:auto; -webkit-tap-highlight-color:transparent; padding:.05em .14em 0; border-bottom:2px solid transparent; border-radius:.2em; background:var(--ground); transition:background-color .15s,color .15s,border-color .15s}
+  .w[data-r]{border-bottom-color:color-mix(in srgb,var(--rc) 62%,var(--ground)); cursor:pointer}
+  .w.hot{background:color-mix(in srgb,var(--rc) 22%,var(--ground)); border-bottom-color:var(--rc)}
+  .w.unsaid{color:color-mix(in srgb,var(--ink) 20%,var(--ground)); border-bottom-color:transparent}
+  .w.now{outline:1.5px solid var(--ink); outline-offset:1px}
+  .ac{font-weight:800}
+  .ln.cur::before{content:""; position:absolute; inset-inline-start:-.55em; top:.5em; bottom:.5em; width:3px; border-radius:2px; background:var(--ink)}
+  </style>
+  <figure class="fig">
+    <div class="pw" id="pw">
+      <svg class="web back" id="webBack" aria-hidden="true"></svg>
+      <div class="psalm" id="psalm" dir="rtl" lang="he" role="group" aria-label="The text of Ashrei">
+        <p class="ln" data-l="0"><span class="w" data-r="ashr" data-h="2">אשרי</span> <span class="w">יושבי</span> <span class="w">ביתך</span> <span class="w">עוד</span> <span class="w" data-r="hll" data-h="3">יהללוך</span> <span class="w">סלה</span></p>
+        <p class="ln gapa" data-l="1"><span class="w" data-r="ashr" data-h="2">אשרי</span> <span class="w" data-r="am" data-h="4">העם</span> <span class="w">שככה</span> <span class="w">לו</span> <span class="w" data-r="ashr" data-h="2">אשרי</span> <span class="w" data-r="am" data-h="4">העם</span> <span class="w" data-r="hashem" data-h="1">שה׳</span> <span class="w" data-r="el" data-h="3">אלקיו</span></p>
+        <p class="ln" data-l="2"><span class="w"><b class="ac">א</b>רוממך</span> <span class="w" data-r="el" data-h="3">אלקי</span> <span class="w" data-r="mlk" data-h="5">המלך</span> <span class="w" data-r="brk" data-h="2">ואברכה</span> <span class="w" data-r="shm" data-h="7">שמך</span> <span class="w" data-r="olm" data-h="6">לעולם</span> <span class="w" data-r="ad" data-h="8">ועד</span></p>
+        <p class="ln" data-l="3"><span class="w" data-r="kol" data-h="4"><b class="ac">ב</b>כל</span> <span class="w">יום</span> <span class="w" data-r="brk" data-h="2">אברכך</span> <span class="w" data-r="hll" data-h="3">ואהללה</span> <span class="w" data-r="shm" data-h="7">שמך</span> <span class="w" data-r="olm" data-h="6">לעולם</span> <span class="w" data-r="ad" data-h="8">ועד</span></p>
+        <p class="ln" data-l="4"><span class="w" data-r="gdl" data-h="2"><b class="ac">ג</b>דול</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="hll" data-h="3">ומהלל</span> <span class="w">מאד</span> <span class="w" data-r="gdl" data-h="2">ולגדלתו</span> <span class="w">אין</span> <span class="w">חקר</span></p>
+        <p class="ln" data-l="5"><span class="w" data-r="dor" data-h="4"><b class="ac">ד</b>ור</span> <span class="w" data-r="dor" data-h="4">לדור</span> <span class="w">ישבח</span> <span class="w" data-r="asa" data-h="7">מעשיך</span> <span class="w" data-r="gbr" data-h="1">וגבורתיך</span> <span class="w">יגידו</span></p>
+        <p class="ln" data-l="6"><span class="w" data-r="hdr" data-h="8"><b class="ac">ה</b>דר</span> <span class="w" data-r="kvd" data-h="3">כבוד</span> <span class="w">הודך</span> <span class="w" data-r="dbr" data-h="5">ודברי</span> <span class="w">נפלאתיך</span> <span class="w">אשיחה</span></p>
+        <p class="ln" data-l="7"><span class="w"><b class="ac">ו</b>עזוז</span> <span class="w" data-r="yra" data-h="4">נוראתיך</span> <span class="w" data-r="amr" data-h="6">יאמרו</span> <span class="w" data-r="gdl" data-h="2">וגדלתך</span> <span class="w">אספרנה</span></p>
+        <p class="ln" data-l="8"><span class="w"><b class="ac">ז</b>כר</span> <span class="w">רב</span> <span class="w" data-r="tov" data-h="7">טובך</span> <span class="w">יביעו</span> <span class="w" data-r="tzdk" data-h="5">וצדקתך</span> <span class="w">ירננו</span></p>
+        <p class="ln" data-l="9"><span class="w"><b class="ac">ח</b>נון</span> <span class="w" data-r="rhm" data-h="2">ורחום</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w">ארך</span> <span class="w">אפים</span> <span class="w" data-r="gdl" data-h="2">וגדל</span> <span class="w" data-r="hsd" data-h="6">חסד</span></p>
+        <p class="ln" data-l="10"><span class="w" data-r="tov" data-h="7"><b class="ac">ט</b>וב</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w" data-r="rhm" data-h="2">ורחמיו</span> <span class="w">על</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w" data-r="asa" data-h="7">מעשיו</span></p>
+        <p class="ln" data-l="11"><span class="w"><b class="ac">י</b>ודוך</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w" data-r="asa" data-h="7">מעשיך</span> <span class="w" data-r="hsd" data-h="6">וחסידיך</span> <span class="w" data-r="brk" data-h="2">יברכוכה</span></p>
+        <p class="ln" data-l="12"><span class="w" data-r="kvd" data-h="3"><b class="ac">כ</b>בוד</span> <span class="w" data-r="mlk" data-h="5">מלכותך</span> <span class="w" data-r="amr" data-h="6">יאמרו</span> <span class="w" data-r="gbr" data-h="1">וגבורתך</span> <span class="w" data-r="dbr" data-h="5">ידברו</span></p>
+        <p class="ln" data-l="13"><span class="w"><b class="ac">ל</b>הודיע</span> <span class="w">לבני</span> <span class="w">האדם</span> <span class="w" data-r="gbr" data-h="1">גבורתיו</span> <span class="w" data-r="kvd" data-h="3">וכבוד</span> <span class="w" data-r="hdr" data-h="8">הדר</span> <span class="w" data-r="mlk" data-h="5">מלכותו</span></p>
+        <p class="ln" data-l="14"><span class="w" data-r="mlk" data-h="5"><b class="ac">מ</b>לכותך</span> <span class="w" data-r="mlk" data-h="5">מלכות</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w" data-r="olm" data-h="6">עלמים</span> <span class="w">וממשלתך</span> <span class="w" data-r="kol" data-h="4">בכל</span> <span class="w" data-r="dor" data-h="4">דור</span> <span class="w" data-r="dor" data-h="4">ודר</span></p>
+        <p class="ln" data-l="15"><span class="w"><b class="ac">ס</b>ומך</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w">הנפלים</span> <span class="w">וזוקף</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w">הכפופים</span></p>
+        <p class="ln" data-l="16"><span class="w"><b class="ac">ע</b>יני</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w">אליך</span> <span class="w">ישברו</span> <span class="w">ואתה</span> <span class="w">נותן</span> <span class="w">להם</span> <span class="w">את</span> <span class="w">אכלם</span> <span class="w">בעתו</span></p>
+        <p class="ln" data-l="17"><span class="w"><b class="ac">פ</b>ותח</span> <span class="w">את</span> <span class="w">ידך</span> <span class="w">ומשביע</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w">חי</span> <span class="w" data-r="rtz" data-h="6">רצון</span></p>
+        <p class="ln" data-l="18"><span class="w" data-r="tzdk" data-h="5"><b class="ac">צ</b>דיק</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="kol" data-h="4">בכל</span> <span class="w">דרכיו</span> <span class="w" data-r="hsd" data-h="6">וחסיד</span> <span class="w" data-r="kol" data-h="4">בכל</span> <span class="w" data-r="asa" data-h="7">מעשיו</span></p>
+        <p class="ln" data-l="19"><span class="w"><b class="ac">ק</b>רוב</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w" data-r="kra" data-h="7">קראיו</span> <span class="w" data-r="kol" data-h="4">לכל</span> <span class="w">אשר</span> <span class="w" data-r="kra" data-h="7">יקראהו</span> <span class="w">באמת</span></p>
+        <p class="ln" data-l="20"><span class="w" data-r="rtz" data-h="6"><b class="ac">ר</b>צון</span> <span class="w" data-r="yra" data-h="4">יראיו</span> <span class="w" data-r="asa" data-h="7">יעשה</span> <span class="w">ואת</span> <span class="w">שועתם</span> <span class="w">ישמע</span> <span class="w">ויושיעם</span></p>
+        <p class="ln" data-l="21"><span class="w"><b class="ac">ש</b>ומר</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w">את</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w">אהביו</span> <span class="w">ואת</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w">הרשעים</span> <span class="w">ישמיד</span></p>
+        <p class="ln" data-l="22"><span class="w" data-r="hll" data-h="3"><b class="ac">ת</b>הלת</span> <span class="w" data-r="hashem" data-h="1">ה׳</span> <span class="w" data-r="dbr" data-h="5">ידבר</span> <span class="w">פי</span> <span class="w" data-r="brk" data-h="2">ויברך</span> <span class="w" data-r="kol" data-h="4">כל</span> <span class="w">בשר</span> <span class="w" data-r="shm" data-h="7">שם</span> <span class="w">קדשו</span> <span class="w" data-r="olm" data-h="6">לעולם</span> <span class="w" data-r="ad" data-h="8">ועד</span></p>
+        <p class="ln gapb" data-l="23"><span class="w">ואנחנו</span> <span class="w" data-r="brk" data-h="2">נברך</span> <span class="w" data-r="hashem" data-h="1">י־ה</span> <span class="w">מעתה</span> <span class="w" data-r="ad" data-h="8">ועד</span> <span class="w" data-r="olm" data-h="6">עולם</span> <span class="w" data-r="hll" data-h="3">הללוי־ה</span></p>
+      </div>
+      <svg class="web front" id="webFront" aria-hidden="true"></svg>
+    </div>
+    <figcaption>
+      <span class="narrow"><svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t1" d="M1,4H17"/></svg>returns five times or more
+      &nbsp;<svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t2" d="M1,4H17"/></svg>three or four
+      &nbsp;<svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t3" d="M1,4H17"/></svg>twice.</span>
+      Words are linked when they share a root. A thread runs from each word down to the next one.
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+.loomwrap{overflow-x:auto}
+#loom{display:block; width:100%; max-width:680px; height:auto; font-family:var(--he); font-weight:500; --weft:var(--d1); --warp:var(--d7)}
+.loomwrap.zoom #loom{width:600px; max-width:none}
+#loom .tl{fill:none; stroke-width:1.7; stroke-linecap:round; opacity:var(--tlo); transition:opacity .18s}
+#loom .tl.weft{stroke:var(--weft)} #loom .tl.warp{stroke:var(--warp)}
+#loom .tl.on{stroke-width:3; opacity:1}
+#loom .tn{font:500 9.5px var(--ui); fill:var(--muted); text-anchor:middle; font-variant-numeric:tabular-nums}
+#loom .tn.on{fill:var(--ink); font-weight:600}
+#loom .thit{fill:none; stroke:transparent; stroke-width:15; pointer-events:stroke; cursor:pointer}
+#loom .bw{cursor:pointer; transition:opacity .18s}
+#loom .bt{font-size:16px; text-anchor:middle; fill:var(--ink)}
+#loom .pill{fill:var(--ground)}
+#loom .bw.hot .pill{fill:color-mix(in srgb,var(--rc) 26%,var(--ground)); stroke:var(--rc); stroke-width:1.3}
+#loom.has-line .tl:not(.on){opacity:.24}
+#loom.has-line .bg:not(.on) .bw:not(.hot){opacity:.38}
+#loom .tl.enter{transform-box:fill-box; animation:.9s cubic-bezier(.3,.6,.3,1) both}
+#loom .tl.weft.enter{transform-origin:100% 50%; animation-name:growx}
+#loom .tl.warp.enter{transform-origin:50% 0; animation-name:growy}
+#loom .bg.enter .bw{animation:bead .4s both; animation-delay:calc(var(--k) * 95ms + 60ms)}
+@keyframes growx{from{transform:scaleX(0)}} @keyframes growy{from{transform:scaleY(0)}} @keyframes bead{from{opacity:0}}
+@media (max-width:620px){ .ghost{display:inline-flex} }
+</style>
+<section class="sec" id="weave" aria-labelledby="h-weave">
+  <p class="kick">After figure 4</p>
+  <h2 id="h-weave">Weave</h2>
+  <p class="lede">Another of his ways is to weave the psalm like a carpet, in warp and woof. See the first line and draw it across your field of vision. See the second and draw it down. Go on to the end. Here the odd lines run across and the even lines run down. Roots picked above stay lit.</p>
+  <div class="bar">
+    <button class="play" id="wPlay" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="wPlayLbl">Weave line by line</span></button>
+    <label class="vh" for="wRange">Lines woven so far</label>
+    <input type="range" id="wRange" min="0" max="24" step="1" value="24">
+    <output id="wOut" for="wRange">All 24 lines woven</output>
+    <button class="ghost" id="zoomBtn" type="button" aria-pressed="false">Enlarge</button>
+  </div>
+  <figure class="fig">
+    <div class="loomwrap" id="loomwrap">
+      <svg id="loom" viewBox="0 0 581 558" role="img" aria-label="Ashrei drawn as a plain weave. Odd lines run across, even lines run down, and each thread passes over one crossing and under the next."></svg>
+    </div>
+    <figcaption>A plain weave. At each crossing one thread passes over the other. Hover or tap a thread to lift its line out.</figcaption>
+  </figure>
+</section>
+
+<style>
+.orbwrap{position:relative; max-width:680px}
+.stage3d{display:block; width:100%; aspect-ratio:8/7; border-radius:10px; cursor:grab; touch-action:pan-y; outline-offset:-2px}
+.stage3d.over{cursor:pointer} .stage3d.drag{cursor:grabbing}
+.orbbar{position:absolute; top:6px; inset-inline-end:6px; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; max-width:calc(100% - 12px)}
+.mini{padding:7px 10px; border:1px solid var(--rule); border-radius:8px; background:var(--card); color:var(--ink); font:500 13px/1 var(--ui); cursor:pointer}
+.mini[aria-pressed="true"]{border-color:var(--ink)}
+@media (max-width:620px){ .stage3d{aspect-ratio:1/1.05} }
+</style>
+<section class="sec" id="spiral" aria-labelledby="h-spiral">
+  <p class="kick">One step past the weave</p>
+  <h2 id="h-spiral">Spiral</h2>
+  <p class="lede">Before the sphere comes a circle. Sit up, see the first verse around you, and move in a small, complete circle as you recite it. Do the same with each verse. With practice, he says, the verses follow one another as a spiral that surrounds you. Here each line takes one full turn, so every line begins at the same seam and the alphabet runs straight down it.</p>
+  <div class="bar">
+    <button class="play" id="cPlay" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="cPlayLbl">Recite around the spiral</span></button>
+    <label class="vh" for="cRange">Lines recited so far</label>
+    <input type="range" id="cRange" min="0" max="24" step="1" value="24">
+    <output id="cOut" for="cRange">All 24 lines</output>
+  </div>
+  <figure class="fig">
+    <div class="orbwrap">
+      <canvas class="stage3d" id="coil" tabindex="0" role="application" aria-label="Ashrei as a spiral around the viewer, one line to each full turn. Left and right arrow keys read along it; up and down move one line."></canvas>
+      <div class="orbbar">
+        <button class="mini" id="coilOne" type="button" aria-pressed="false">One circle at a time</button>
+        <button class="mini" id="coilIn" type="button" aria-pressed="false">Step inside</button>
+        <button class="mini" id="coilSpin" type="button" aria-pressed="true">Turn slowly</button>
+      </div>
+    </div>
+    <figcaption>Drag sideways to read along the spiral, or use the arrow keys. Each line begins at its bold word, just left of the dotted seam. He has you circle clockwise. Hebrew read from the center runs to the left, so this spiral leads you that way.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="sphere" aria-labelledby="h-sphere">
+  <p class="kick">His most complex way</p>
+  <h2 id="h-sphere">Sphere</h2>
+  <p class="lede">Draw the first line horizontally around you and the second vertically around you, and go on until you are inside the woven shape. If being enveloped is not comfortable, he adds, set the sphere in front of you instead. Both are here. The lines are written on the inside, so from in front you look through the near threads at the far wall, and from inside every word faces you.</p>
+  <div class="bar">
+    <button class="play" id="sPlay" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="sPlayLbl">Wind line by line</span></button>
+    <label class="vh" for="sRange">Lines wound so far</label>
+    <input type="range" id="sRange" min="0" max="24" step="1" value="24">
+    <output id="sOut" for="sRange">All 24 lines wound</output>
+  </div>
+  <figure class="fig">
+    <div class="orbwrap">
+      <canvas class="stage3d" id="orb" tabindex="0" role="application" aria-label="Ashrei wound into a sphere. Odd lines circle it horizontally and even lines circle it vertically, down the front and up the back. Arrow keys turn the view."></canvas>
+      <div class="orbbar">
+        <button class="mini" id="orbIn" type="button" aria-pressed="false">Step inside</button>
+        <button class="mini" id="orbSpin" type="button" aria-pressed="true">Turn slowly</button>
+      </div>
+    </div>
+    <figcaption>Drag to turn it, or use the arrow keys. Each line begins at its bold word. A vertical line starts overhead, runs down in front, passes underneath and climbs the far side. Hover or tap a word to pick out its line and root.</figcaption>
+  </figure>
+</section>
+
+<style>
+.notes{margin:34px 0 36px; padding-top:16px; border-top:1px solid var(--rule); max-width:66ch; font-size:13.5px; color:var(--muted)}
+.notes p{margin:0 0 8px}
+</style>
+<footer class="notes">
+  <p>After figures 3 and 4 in David R. Blumenthal, <a href="http://davidblumenthal.org/AshreiArticle.html">“Praying Ashrei: Meditations on Psalm 145,”</a> and the ways of praying the psalm that he sets out there and in <a href="http://davidblumenthal.org/PrayingthePrayerbook.html">“Praying the Prayerbook.”</a> The spiral and the sphere are built from his written descriptions.</p>
+  <p>The Hebrew follows the figures: Psalm 84:5, Psalm 144:15, Psalm 145 and Psalm 115:18, without vowels, with the divine names written as they are there.</p>
+  <p>Words are linked when they share a root, 26 roots in all. Particles such as <span lang="he" dir="rtl">את</span> are left unlinked. The original lines were drawn by hand and may differ in places.</p>
+  <p>The English is a plain working translation for orientation.</p>
+</footer>
+
+</main>
+
+<style>
+.reader{display:grid; gap:14px; align-content:start}
+.keys{display:flex; flex-wrap:wrap; gap:4px 14px; margin:-4px 0 2px; font-size:12px; color:var(--muted)} .keys span{display:inline-flex; align-items:center; gap:5px} .keys .key{--rc:var(--ink)}
+.rd-card{display:grid; gap:12px; padding:15px 17px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--card)}
+.rd-hint{margin:0; color:var(--muted)}
+.rd-meta{display:flex; justify-content:space-between; gap:12px; margin:0 0 5px; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.rd-he{margin:0 0 6px; font:500 20px/1.5 var(--he)}
+.rd-en{margin:0}
+.rd-root{padding-top:12px; border-top:1px solid var(--rule)}
+.rd-verse[hidden] + .rd-root{padding-top:0; border-top:0}
+.rd-rh{display:flex; align-items:baseline; gap:10px; margin:0 0 9px}
+.rd-label{font:700 26px/1 var(--he)} .rd-gloss{flex:1} .rd-count{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+.rd-strip{display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:1px}
+.rd-strip span{display:grid; justify-items:center; gap:2px; padding:3px 0 3px; border-radius:3px; font:500 12px/1 var(--he); color:var(--muted)}
+.rd-strip span.on{background:color-mix(in srgb,var(--rc) 26%,var(--card)); color:var(--ink)}
+.rd-strip i{display:flex; gap:2px; height:3px} .rd-strip i b{width:3px; height:3px; border-radius:50%; background:var(--rc)}
+.rd-forms{margin:9px 0 0; font:500 16px/1.6 var(--he); color:var(--muted)}
+.rd-clear{justify-self:start; padding:7px 10px; border:1px solid var(--rule); border-radius:7px; background:transparent; color:var(--ink); font:500 13px/1 var(--ui); cursor:pointer}
+@media (min-width:980px){ .reader{position:sticky; top:18px; margin-top:32px} }
+@media (max-width:979px){
+  .reader{position:sticky; bottom:0; z-index:5; margin:0 -20px}
+  .reader .kick,.rail.side,.keys,.rd-he,.rd-forms,.rd-hint span{display:none}
+  .rd-card{gap:8px; padding:11px 20px 13px; border-width:1px 0 0; border-radius:14px 14px 0 0; box-shadow:0 -10px 28px rgb(0 0 0 / .12)}
+  .rd-root{padding-top:8px} .rd-rh{margin-bottom:6px} .rd-label{font-size:22px}
+}
+</style>
+<aside class="reader" aria-label="Reader">
+  <p class="kick">Repeated roots</p>
+  <div class="rail side" data-rail role="group" aria-label="Repeated roots"></div>
+  <p class="keys"><span><svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t1" d="M1,4H17"/></svg>five times or more</span><span><svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t2" d="M1,4H17"/></svg>three or four</span><span><svg class="key" viewBox="0 0 18 8" aria-hidden="true"><path class="thr t3" d="M1,4H17"/></svg>twice</span></p>
+  <div class="rd-card">
+    <p class="rd-hint" id="rdHint">Hover or tap a word to follow its thread. <span id="rdStat">103 of the 171 words share a root with another word in the prayer.</span></p>
+    <div class="rd-verse" id="rdVerse" hidden>
+      <p class="rd-meta"><span id="rdRef"></span><span id="rdDir"></span></p>
+      <p class="rd-he" id="rdHe" lang="he" dir="rtl"></p>
+      <p class="rd-en" id="rdEn"></p>
+    </div>
+    <div class="rd-root" id="rdRoot" hidden>
+      <p class="rd-rh"><span class="rd-label" id="rdLabel" lang="he" dir="rtl"></span><span class="rd-gloss" id="rdGloss"></span><span class="rd-count" id="rdCount"></span></p>
+      <div class="rd-strip" id="rdStrip" dir="rtl" lang="he" aria-hidden="true"></div>
+      <p class="rd-forms" id="rdForms" lang="he" dir="rtl"></p>
+    </div>
+    <button class="rd-clear" id="rdClear" type="button" hidden>Clear selection</button>
+  </div>
+</aside>
+
+</div>
+</div>
+
+<script>
+(function () {
+"use strict";
+const ROOTS = {"kol":["כל","all, every",4],"hashem":["ה׳","the Name",1],"hll":["הלל","praise",3],"brk":["ברך","bless",2],"mlk":["מלך","king, kingdom",5],"olm":["עולם","forever, all time",6],"asa":["עשה","do, deeds",7],"ad":["עד","ever",8],"gdl":["גדל","great",2],"dor":["דור","generation",4],"ashr":["אשרי","happy",2],"shm":["שם","name",7],"gbr":["גבורה","might",1],"kvd":["כבוד","glory",3],"dbr":["דבר","speak, word",5],"hsd":["חסד","love, devotion",6],"am":["עם","people",4],"el":["אלקים","God",3],"hdr":["הדר","splendor",8],"amr":["אמר","say",6],"tov":["טוב","good",7],"tzdk":["צדק","righteous",5],"rhm":["רחם","mercy",2],"kra":["קרא","call",7],"rtz":["רצון","will, favor",6],"yra":["ירא","awe",4]};
+const LINES = [{"ref":"Psalm 84:5","en":"Happy are those who dwell in Your house; they will go on praising You. Selah."},{"ref":"Psalm 144:15","en":"Happy the people for whom it is so; happy the people whose God is Adonai."},{"ref":"Psalm 145:1","en":"I will exalt You, my God the King, and bless Your name forever and ever."},{"ref":"Psalm 145:2","en":"Every day I will bless You, and praise Your name forever and ever."},{"ref":"Psalm 145:3","en":"Great is Adonai and much praised; His greatness cannot be searched out."},{"ref":"Psalm 145:4","en":"Generation to generation will laud Your deeds and tell of Your mighty acts."},{"ref":"Psalm 145:5","en":"The splendor of Your glorious majesty and the words of Your wonders I will ponder."},{"ref":"Psalm 145:6","en":"They will say how fierce Your awesome deeds are, and I will recount Your greatness."},{"ref":"Psalm 145:7","en":"They will pour out the memory of Your great goodness and sing of Your righteousness."},{"ref":"Psalm 145:8","en":"Gracious and merciful is Adonai, slow to anger and great in love."},{"ref":"Psalm 145:9","en":"Adonai is good to all, and His mercy is upon all His deeds."},{"ref":"Psalm 145:10","en":"All Your deeds will thank You, Adonai, and Your devoted ones will bless You."},{"ref":"Psalm 145:11","en":"They will say the glory of Your kingdom and speak of Your might,"},{"ref":"Psalm 145:12","en":"to make known to humankind His mighty acts and the glorious splendor of His kingdom."},{"ref":"Psalm 145:13","en":"Your kingdom is a kingdom for all time, and Your rule is in every generation."},{"ref":"Psalm 145:14","en":"Adonai supports all who fall and straightens all who are bent over."},{"ref":"Psalm 145:15","en":"The eyes of all look to You in hope, and You give them their food in its time."},{"ref":"Psalm 145:16","en":"You open Your hand and satisfy every living thing with favor."},{"ref":"Psalm 145:17","en":"Adonai is righteous in all His ways and devoted in all His deeds."},{"ref":"Psalm 145:18","en":"Adonai is near to all who call Him, to all who call Him in truth."},{"ref":"Psalm 145:19","en":"He does the will of those in awe of Him; He hears their cry and saves them."},{"ref":"Psalm 145:20","en":"Adonai guards all who love Him, and all the wicked He will destroy."},{"ref":"Psalm 145:21","en":"My mouth will speak the praise of Adonai, and all flesh will bless His holy name forever and ever."},{"ref":"Psalm 115:18","en":"And we will bless Yah, from now and forever. Halleluyah!"}];
+/* Plain-weave lattice layout. Pure functions, no DOM.
+   Twelve weft threads (rows) and twelve warp threads (columns) on a square grid of cell size c.
+   Thread ends sit one cell outside the outermost crossing, so each thread is 13 cells long.
+   At crossing (i, j) the weft is on top when i + j is even, the warp when it is odd.
+   Weft words sit on their row and must leave every warp-over crossing bare.
+   Warp words sit on their column in the 13 bands between rows, and two words side by side
+   in neighboring columns must not touch. */
+function weaveLayout(rowW, colW, F, opt) {
+  opt = opt || {};
+  var G = opt.gap != null ? opt.gap : 0.30 * F;        // least space between two words on one line
+  var K = opt.clear != null ? opt.clear : 0.38 * F;    // least space between a word and a bare crossing
+  var OH = opt.overhang != null ? opt.overhang : 0.9 * F; // a word may run this far past a thread end
+  var c = opt.cell != null ? opt.cell : 2.5 * F;
+  for (var attempt = 0; attempt < 80; attempt++, c *= 1.025) {
+    var rows = [], ok = true;
+    for (var i = 0; i < rowW.length; i++) {
+      var r = weaveRow(rowW[i], i, c, G, K, OH);
+      if (!r) { ok = false; break; }
+      rows.push(r);
+    }
+    if (!ok) continue;
+    var cols = weaveCols(colW, c, G);
+    if (!cols) continue;
+    return { c: c, rows: rows, cols: cols, attempt: attempt };
+  }
+  return null;
+}
+
+function weaveRow(ws, i, c, G, K, OH) {
+  var n = ws.length, N = 13, B = [0], spans = [], j, s;
+  for (j = 0; j < 12; j++) if ((i + j) % 2 === 1) B.push(j + 1);
+  B.push(N);
+  for (s = 0; s + 1 < B.length; s++) {
+    spans.push({
+      u0: B[s], u1: B[s + 1],
+      lo: B[s] * c + (B[s] === 0 ? -OH : K),
+      hi: B[s + 1] * c - (B[s + 1] === N ? -OH : K)
+    });
+  }
+  function ideal(k) { return (k + 0.5) * N / n * c; }
+  function place(k, m, sp) {
+    var w = ws.slice(k, k + m), total = (m - 1) * G, q;
+    for (q = 0; q < m; q++) total += w[q];
+    if (total > sp.hi - sp.lo + 1e-6) return null;
+    if (m === 1) {
+      var id = ideal(k), bestA = null, u, a;
+      for (u = sp.u0 + 0.5; u < sp.u1; u += 0.5) {
+        a = u * c;
+        if (a - w[0] / 2 >= sp.lo - 1e-6 && a + w[0] / 2 <= sp.hi + 1e-6 &&
+            (bestA === null || Math.abs(a - id) < Math.abs(bestA - id))) bestA = a;
+      }
+      if (bestA !== null) return [bestA];
+      return [Math.min(Math.max(id, sp.lo + w[0] / 2), sp.hi - w[0] / 2)];
+    }
+    if (m === 2 && sp.u1 - sp.u0 === 2) {
+      var mid = (sp.u0 + 1) * c, a0 = (sp.u0 + 0.5) * c, a1 = (sp.u0 + 1.5) * c;
+      if (a0 - w[0] / 2 >= sp.lo && a0 + w[0] / 2 <= mid - G / 2 &&
+          a1 - w[1] / 2 >= mid + G / 2 && a1 + w[1] / 2 <= sp.hi) return [a0, a1];
+    }
+    var center = (sp.u0 + sp.u1) / 2 * c;
+    var start = Math.min(Math.max(center - total / 2, sp.lo), sp.hi - total), out = [];
+    for (q = 0; q < m; q++) { out.push(start + w[q] / 2); start += w[q] + G; }
+    return out;
+  }
+  var memo = {};
+  function best(k, sI) {
+    if (k === n) return { cost: 0, plan: [] };
+    if (sI >= spans.length) return null;
+    var key = k * 16 + sI;
+    if (key in memo) return memo[key];
+    var res = null, skip = best(k, sI + 1), m, pos, rest, cost, q;
+    if (skip) res = { cost: skip.cost, plan: skip.plan };
+    for (m = 1; m <= Math.min(4, n - k); m++) {
+      pos = place(k, m, spans[sI]);
+      if (!pos) break;
+      rest = best(k + m, sI + 1);
+      if (!rest) continue;
+      cost = rest.cost + (m - 1) * 0.15;
+      for (q = 0; q < m; q++) cost += Math.pow((pos[q] - ideal(k + q)) / c, 2);
+      if (!res || cost < res.cost) res = { cost: cost, plan: pos.concat(rest.plan) };
+    }
+    memo[key] = res;
+    return res;
+  }
+  var r = best(0, 0);
+  return r ? r.plan : null;
+}
+
+function weaveCols(colW, c, G) {
+  var N = 13, M = colW.length, cands = [], j, a, b, t;
+  for (j = 0; j < M; j++) {
+    (function (ws) {
+      var n = ws.length, out = [];
+      function ideal(k) { return (k + 0.5) * N / n - 0.5; }
+      (function rec(k, from, seq, cost) {
+        if (k === n) { out.push({ seq: seq.slice(), cost: cost }); return; }
+        for (var tt = from; tt <= N - (n - k); tt++) {
+          seq.push(tt); rec(k + 1, tt + 1, seq, cost + Math.pow(tt - ideal(k), 2)); seq.pop();
+        }
+      })(0, 0, [], 0);
+      out.sort(function (x, y) { return x.cost - y.cost; });
+      out = out.slice(0, 260);
+      out.forEach(function (o) { o.at = []; for (var q = 0; q < N; q++) o.at.push(-1); o.seq.forEach(function (tt, k) { o.at[tt] = k; }); });
+      cands.push(out);
+    })(colW[j]);
+  }
+  var prev = cands[0].map(function (cd) { return { total: cd.cost, back: -1 }; });
+  var trail = [prev];
+  for (j = 1; j < M; j++) {
+    var A = cands[j - 1], Bc = cands[j], cur = [], any = false;
+    for (b = 0; b < Bc.length; b++) {
+      var bestT = Infinity, bestA = -1;
+      for (a = 0; a < A.length; a++) {
+        if (prev[a].total >= bestT) continue;
+        var fine = true;
+        for (t = 0; t < N; t++) {
+          var ka = A[a].at[t], kb = Bc[b].at[t];
+          if (ka >= 0 && kb >= 0 && (colW[j - 1][ka] + colW[j][kb]) / 2 + G > c) { fine = false; break; }
+        }
+        if (fine) { bestT = prev[a].total; bestA = a; }
+      }
+      if (bestA >= 0) any = true;
+      cur.push({ total: bestA < 0 ? Infinity : bestT + Bc[b].cost, back: bestA });
+    }
+    if (!any) return null;
+    trail.push(cur); prev = cur;
+  }
+  var bi = 0;
+  for (b = 1; b < prev.length; b++) if (prev[b].total < prev[bi].total) bi = b;
+  if (prev[bi].total === Infinity) return null;
+  var res = new Array(M);
+  for (j = M - 1; j >= 0; j--) { res[j] = cands[j][bi].seq; bi = trail[j][bi].back; }
+  return res;
+}
+
+
+/* The weave wound into a sphere. Pure geometry, no DOM. Angles in degrees, radius 1.
+   Each odd line is drawn horizontally around the center: twelve parallels.
+   Each even line is drawn vertically around the center: twelve full rings through the poles,
+   which makes twenty-four half-meridians, fifteen degrees apart.
+   Longitude runs negative in reading order, so from the center the Hebrew runs right to left.
+   The text is written on the inside of the sphere: a word is readable only from its inner side.
+   At the crossing of parallel i and half-meridian h the parallel is on top when i + h is even.
+   A parallel's words sit on the crossings where it is on top; a ring's words hang just below
+   the crossings where the ring is on top. */
+var ORB = { LAT0: 62.7, DLAT: 11.4, DROP: 5.1, EM: 0.064, GAP: 1.15 };
+var ORB_RAD = Math.PI / 180;
+
+function orbRowLat(i) { return ORB.LAT0 - ORB.DLAT * i; }
+
+/* a point on ring j after u degrees of travel: down the front from the top, then up the back */
+function orbRingPoint(j, u) { return u <= 180 ? [90 - u, -15 * j] : [u - 270, -15 * j - 180]; }
+
+/* where each word of each line sits */
+function orbPlace(counts) {
+  return counts.map(function (n, li) {
+    var out = [], k, i, j, m, u, spots, lat;
+    if (li % 2 === 0) {
+      i = li >> 1;
+      for (k = 0; k < n; k++) {
+        m = Math.round((k + 0.5) * 12 / n - 0.5);
+        u = 15 * (2 * m + (i % 2));
+        out.push({ lat: orbRowLat(i), lon: -u, frac: u / 360 });
+      }
+    } else {
+      j = li >> 1; spots = [];
+      for (i = 0; i <= 10; i++) if ((i + j) % 2 === 1) { lat = orbRowLat(i) - ORB.DROP; spots.push({ lat: lat, lon: -15 * j, u: 90 - lat }); }
+      for (i = 10; i >= 0; i--) if ((i + j) % 2 === 1) { lat = orbRowLat(i) - ORB.DROP; spots.push({ lat: lat, lon: -15 * j - 180, u: 270 + lat }); }
+      for (k = 0; k < n; k++) {
+        m = spots[Math.round((k + 0.5) * spots.length / n - 0.5)];
+        out.push({ lat: m.lat, lon: m.lon, frac: m.u / 360 });
+      }
+    }
+    return out;
+  });
+}
+
+/* camera: looks from distance d toward the point (pitch, yaw) on the far wall; d = 0 is the center */
+function orbCam(yaw, pitch, d, f, cx, cy) {
+  return { d: d, f: f, cx: cx, cy: cy,
+    sY: Math.sin(yaw * ORB_RAD), cY: Math.cos(yaw * ORB_RAD),
+    sP: Math.sin(pitch * ORB_RAD), cP: Math.cos(pitch * ORB_RAD) };
+}
+function orbRot(c, x, y, z) {
+  var x1 = x * c.cY - z * c.sY, z1 = x * c.sY + z * c.cY;
+  return [x1, y * c.cP - z1 * c.sP, y * c.sP + z1 * c.cP];
+}
+
+/* screen position of a point on the sphere; with frame, also the screen-space images of a unit step
+   to the reader's right (ax, ay) and upward (bx, by) in the tangent plane, as seen from inside */
+function orbProject(c, lat, lon, frame) {
+  var sl = Math.sin(lat * ORB_RAD), cl = Math.cos(lat * ORB_RAD), so = Math.sin(lon * ORB_RAD), co = Math.cos(lon * ORB_RAD);
+  var P = orbRot(c, cl * so, sl, cl * co), z = P[2] + c.d;
+  if (z < 0.06) return null;
+  var dot = 1 + c.d * P[2];
+  var out = { x: c.cx + c.f * P[0] / z, y: c.cy - c.f * P[1] / z, z: z, inner: dot > 0,
+              face: dot / Math.sqrt(P[0] * P[0] + P[1] * P[1] + z * z) };
+  if (frame) {
+    var R = orbRot(c, co, 0, -so), U = orbRot(c, -sl * so, cl, -sl * co), k = c.f / (z * z);
+    out.ax = k * (R[0] * z - P[0] * R[2]); out.ay = -k * (R[1] * z - P[1] * R[2]);
+    out.bx = k * (U[0] * z - P[0] * U[2]); out.by = -k * (U[1] * z - P[1] * U[2]);
+  }
+  return out;
+}
+
+/* the stretches of a thread that are drawn: all 360 degrees of it, less a short gap wherever it
+   passes under a thread that is already present. Measured in degrees of travel from its start. */
+function orbIntervals(kind, idx, present, progress) {
+  var end = 360 * progress, cuts = [], out = [], from = 0, q, g;
+  if (kind === 0) {
+    g = ORB.GAP / Math.cos(orbRowLat(idx) * ORB_RAD);
+    for (q = 0; q < 24; q++) if ((idx + q) % 2 === 1 && present(2 * (q % 12) + 1)) cuts.push(15 * q);
+    if (cuts.length && cuts[0] === 0) cuts.push(360);
+  } else {
+    g = ORB.GAP;
+    for (q = 0; q < 12; q++) if ((idx + q) % 2 === 0 && present(2 * q)) cuts.push(90 - orbRowLat(q));
+    for (q = 11; q >= 0; q--) if ((idx + q) % 2 === 0 && present(2 * q)) cuts.push(270 + orbRowLat(q));
+  }
+  for (q = 0; q < cuts.length && from < end; q++) {
+    if (cuts[q] - g > from) out.push([from, Math.min(cuts[q] - g, end)]);
+    from = cuts[q] + g;
+  }
+  if (from < end) out.push([from, end]);
+  return out.filter(function (iv) { return iv[1] > iv[0]; });
+}
+
+/* The spiral: one line to each full turn of a helix on the unit cylinder, written on the inside.
+   A point at longitude lon and height y, seen by a camera that sits at height c.y0 (default 0).
+   With frame, the text frame is tilted by tilt degrees so that words lie along the thread. */
+function coilProject(c, lon, y, tilt, frame) {
+  var so = Math.sin(lon * ORB_RAD), co = Math.cos(lon * ORB_RAD);
+  var P = orbRot(c, so, y - (c.y0 || 0), co), z = P[2] + c.d;
+  if (z < 0.06) return null;
+  var Nn = orbRot(c, so, 0, co), dot = P[0] * Nn[0] + P[1] * Nn[1] + z * Nn[2];
+  var out = { x: c.cx + c.f * P[0] / z, y: c.cy - c.f * P[1] / z, z: z, inner: dot > 0,
+              face: dot / Math.sqrt(P[0] * P[0] + P[1] * P[1] + z * z) };
+  if (frame) {
+    var st = Math.sin(tilt * ORB_RAD), ct = Math.cos(tilt * ORB_RAD);
+    var R = orbRot(c, co * ct, st, -so * ct), U = orbRot(c, -co * st, ct, so * st), k = c.f / (z * z);
+    out.ax = k * (R[0] * z - P[0] * R[2]); out.ay = -k * (R[1] * z - P[1] * R[2]);
+    out.bx = k * (U[0] * z - P[0] * U[2]); out.by = -k * (U[1] * z - P[1] * U[2]);
+  }
+  return out;
+}
+
+
+
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const f = (n) => Math.round(n * 10) / 10;
+const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* ---------- the text, read from the page ---------- */
+const psalm = $("psalm"), pw = $("pw");
+const lineEls = Array.from(psalm.querySelectorAll(".ln"));
+const words = [];
+lineEls.forEach((ln, li) => {
+  ln.querySelectorAll(".w").forEach((el, wi) => {
+    el.dataset.g = words.length;
+    words.push({ el: el, li: li, wi: wi, g: words.length, r: el.dataset.r || null, t: el.textContent });
+  });
+});
+const N = words.length, NL = lineEls.length;
+const byLine = lineEls.map((_, li) => words.filter((w) => w.li === li));
+const fam = {};
+words.forEach((w) => { if (w.r) (fam[w.r] = fam[w.r] || []).push(w); });
+const keys = Object.keys(fam).sort((a, b) => fam[b].length - fam[a].length || fam[a][0].g - fam[b][0].g);
+const tier = (k) => (fam[k].length >= 5 ? 1 : fam[k].length >= 3 ? 2 : 3);
+const hue = (k) => ROOTS[k][2];
+
+const S = { pins: new Set(), focus: null, line: null, hov: null, tPos: N, wPos: NL, cPos: NL, sPos: NL, playing: null };
+
+/* ---------- figure 3: threads ---------- */
+const back = $("webBack"), front = $("webFront");
+const gThr = svgEl("g", {}, back), gHit = svgEl("g", {}, back);
+const segs = [];
+keys.forEach((k) => {
+  const ws = fam[k], cls = "thr t" + tier(k);
+  for (let i = 0; i + 1 < ws.length; i++) {
+    const s = { k: k, a: ws[i], b: ws[i + 1], vis: true };
+    s.back = svgEl("path", { "class": cls, "data-h": hue(k) }, gThr);
+    s.hit = svgEl("path", { "class": "hit", "data-r": k }, gHit);
+    s.front = svgEl("path", { "class": cls, "data-h": hue(k) }, front);
+    s.front.style.display = "none";
+    segs.push(s);
+  }
+});
+
+function layoutThreads() {
+  const box = pw.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  words.forEach((w) => {
+    const r = w.el.getBoundingClientRect();
+    w.cx = r.left - box.left + r.width / 2; w.top = r.top - box.top; w.bot = r.bottom - box.top;
+  });
+  const vb = "0 0 " + f(box.width) + " " + f(box.height);
+  back.setAttribute("viewBox", vb); front.setAttribute("viewBox", vb);
+  const pitch = lineEls[3].getBoundingClientRect().top - lineEls[2].getBoundingClientRect().top;
+  segs.forEach((s) => {
+    const a = s.a, b = s.b;
+    let d;
+    if (a.li === b.li) {
+      const y = a.bot + 1.5, dip = Math.max(6, (pitch - (a.bot - a.top)) * 1.1);
+      d = "M" + f(a.cx) + "," + f(y) + "C" + f(a.cx) + "," + f(y + dip) + " " + f(b.cx) + "," + f(y + dip) + " " + f(b.cx) + "," + f(y);
+    } else {
+      const y0 = a.bot + 1.5, y1 = b.top - 1.5, k = Math.max(5, Math.min(90, (y1 - y0) * 0.45));
+      d = "M" + f(a.cx) + "," + f(y0) + "C" + f(a.cx) + "," + f(y0 + k) + " " + f(b.cx) + "," + f(y1 - k) + " " + f(b.cx) + "," + f(y1);
+    }
+    s.back.setAttribute("d", d); s.hit.setAttribute("d", d); s.front.setAttribute("d", d);
+  });
+}
+
+/* keep the longest line inside the column even if a wider fallback face is in use */
+function fitPsalm() {
+  psalm.style.fontSize = "";
+  const avail = pw.clientWidth - parseFloat(getComputedStyle(psalm).paddingRight || 0) - 2;
+  let widest = 0;
+  byLine.forEach((ws) => {
+    const r0 = ws[0].el.getBoundingClientRect(), r1 = ws[ws.length - 1].el.getBoundingClientRect();
+    widest = Math.max(widest, r0.right - r1.left);
+  });
+  if (widest > avail && avail > 0) psalm.style.fontSize = (parseFloat(getComputedStyle(psalm).fontSize) * avail / widest * 0.985).toFixed(2) + "px";
+}
+
+/* ---------- root chips ---------- */
+const chips = [];
+document.querySelectorAll("[data-rail]").forEach((rail) => {
+  keys.forEach((k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.r = k; b.dataset.h = hue(k);
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", ROOTS[k][0] + ", " + ROOTS[k][1] + ", " + fam[k].length + " times");
+    b.title = ROOTS[k][1];
+    const key = svgEl("svg", { "class": "key", viewBox: "0 0 18 8", "aria-hidden": "true" }, b);
+    svgEl("path", { "class": "thr t" + tier(k), d: "M1,4H17" }, key);
+    const he = document.createElement("span"); he.className = "he"; he.lang = "he"; he.dir = "rtl"; he.textContent = ROOTS[k][0];
+    const n = document.createElement("span"); n.className = "n"; n.textContent = fam[k].length;
+    b.appendChild(he); b.appendChild(n);
+    rail.appendChild(b); chips.push(b);
+  });
+  rail.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) togglePin(b.dataset.r); });
+  rail.addEventListener("pointerover", (e) => { if (e.pointerType === "touch") return; const b = e.target.closest(".chip"); if (b) setHov({ r: b.dataset.r, li: null }); });
+  rail.addEventListener("pointerout", (e) => { if (e.pointerType === "touch") return; if (e.target.closest(".chip")) setHov(null); });
+  rail.addEventListener("focusin", (e) => { const b = e.target.closest(".chip"); if (b && b.matches(":focus-visible")) setHov({ r: b.dataset.r, li: null }); });
+  rail.addEventListener("focusout", () => setHov(null));
+});
+
+/* ---------- figure 4: the weave ---------- */
+const loom = $("loom"), loomwrap = $("loomwrap");
+const F = 16, PADX = 1.9 * F, PADT = 1.6 * F, PADB = 0.8 * F, PILL_H = 1.12 * F, PILL_PAD = 0.16 * F;
+let WV = null;
+
+function buildWeave() {
+  loom.textContent = "";
+  const probe = svgEl("text", { "class": "bt", x: 0, y: 0 }, loom);
+  const wpx = words.map((w) => {
+    probe.textContent = w.t;
+    let len = 0;
+    try { len = probe.getComputedTextLength(); } catch (e) { len = 0; }
+    return (len > 0 ? len : w.t.length * 0.47 * F) + 2 * PILL_PAD;
+  });
+  loom.removeChild(probe);
+  const rowW = [], colW = [];
+  byLine.forEach((ws, li) => { (li % 2 ? colW : rowW).push(ws.map((w) => wpx[w.g])); });
+  let res = weaveLayout(rowW, colW, F, { cell: 2.5 * F, overhang: 0.5 * F });
+  if (!res) {   // should not happen; fall back to a loose, even lattice
+    const c0 = 4.4 * F;
+    res = { c: c0,
+      rows: rowW.map((ws) => ws.map((_, k) => (k + 0.5) * 13 / ws.length * c0)),
+      cols: colW.map((ws) => ws.map((_, k) => Math.round((k + 0.5) * 13 / ws.length - 0.5))) };
+  }
+  const c = res.c, span = 13 * c;
+  loom.setAttribute("viewBox", "0 0 " + f(span + 2 * PADX) + " " + f(span + PADT + PADB));
+  const X = (j) => PADX + span - (j + 1) * c, Y = (i) => PADT + (i + 1) * c;
+  const gL = svgEl("g", {}, loom), gH = svgEl("g", {}, loom), gB = svgEl("g", {}, loom);
+  const threads = [], beadEls = new Array(N);
+  byLine.forEach((ws, li) => {
+    const weft = li % 2 === 0, idx = li >> 1, th = { li: li, weft: weft, idx: idx };
+    th.line = svgEl("path", { "class": "tl " + (weft ? "weft" : "warp") }, gL);
+    th.hit = svgEl("path", { "class": "thit", "data-l": li,
+      d: weft ? "M" + f(PADX) + "," + f(Y(idx)) + "H" + f(PADX + span) : "M" + f(X(idx)) + "," + f(PADT) + "V" + f(PADT + span) }, gH);
+    th.num = svgEl("text", { "class": "tn", x: f(weft ? PADX + span + 0.85 * F : X(idx)), y: f(weft ? Y(idx) + 3.4 : PADT - 0.5 * F) }, gL);
+    th.num.textContent = li + 1;
+    th.beads = svgEl("g", { "class": "bg" }, gB);
+    ws.forEach((w, k) => {
+      const x = weft ? PADX + span - res.rows[idx][k] : X(idx);
+      const y = weft ? Y(idx) : PADT + (res.cols[idx][k] + 0.5) * c;
+      const g = svgEl("g", { "class": "bw", transform: "translate(" + f(x) + " " + f(y) + ")", "data-g": w.g }, th.beads);
+      if (w.r) { g.setAttribute("data-r", w.r); g.setAttribute("data-h", hue(w.r)); }
+      g.style.setProperty("--k", k);
+      svgEl("rect", { "class": "pill", x: f(-wpx[w.g] / 2), y: f(-PILL_H / 2), width: f(wpx[w.g]), height: f(PILL_H), rx: 4 }, g);
+      svgEl("text", { "class": "bt", y: f(0.3 * F) }, g).textContent = w.t;
+      beadEls[w.g] = g;
+    });
+    threads.push(th);
+  });
+  WV = { c: c, span: span, X: X, Y: Y, threads: threads, beadEls: beadEls, drawn: -1 };
+}
+
+/* a thread is drawn whole, except where it passes under a thread that is already woven */
+function threadD(th) {
+  const gap = 0.27 * F, span = WV.span;
+  let d = "";
+  if (th.weft) {
+    const y = f(WV.Y(th.idx));
+    let from = PADX + span;
+    for (let j = 0; j < 12; j++) {
+      if ((th.idx + j) % 2 === 1 && 2 * j + 1 < S.wPos) {
+        const cx = WV.X(j);
+        d += "M" + f(from) + "," + y + "H" + f(cx + gap);
+        from = cx - gap;
+      }
+    }
+    d += "M" + f(from) + "," + y + "H" + f(PADX);
+  } else {
+    const x = f(WV.X(th.idx));
+    let from = PADT;
+    for (let i = 0; i < 12; i++) {
+      if ((i + th.idx) % 2 === 0 && 2 * i < S.wPos) {
+        const cy = WV.Y(i);
+        d += "M" + x + "," + f(from) + "V" + f(cy - gap);
+        from = cy + gap;
+      }
+    }
+    d += "M" + x + "," + f(from) + "V" + f(PADT + span);
+  }
+  return d;
+}
+
+function renderWeave(active, selLine) {
+  if (!WV) return;
+  loom.classList.toggle("has-line", selLine != null && selLine < S.wPos);
+  const redraw = WV.drawn !== S.wPos;
+  WV.threads.forEach((th) => {
+    const present = th.li < S.wPos, on = present && th.li === selLine;
+    const disp = present ? "" : "none";
+    th.line.style.display = disp; th.hit.style.display = disp; th.beads.style.display = disp; th.num.style.display = disp;
+    th.line.classList.toggle("on", on); th.beads.classList.toggle("on", on); th.num.classList.toggle("on", on);
+    if (present && redraw) th.line.setAttribute("d", threadD(th));
+  });
+  WV.drawn = S.wPos;
+  WV.beadEls.forEach((el, g) => { el.classList.toggle("hot", !!words[g].r && active.has(words[g].r)); });
+}
+
+/* ---------- the sphere ---------- */
+const orb = $("orb"), octx = orb.getContext("2d"), orbInBtn = $("orbIn"), orbSpinBtn = $("orbSpin");
+const ORB_FS = 20, orbAt = orbPlace(byLine.map((ws) => ws.length));
+const cam = { yaw: -62, pitch: 14, e: 0, tr: null };      // e: 0 outside, 1 at the center
+let orbW = 0, orbH = 0, orbDpr = 1, orbSeen = !window.IntersectionObserver, orbTurn = !reduce;
+let orbHold = 0, orbWake = 0, orbRaf = 0, orbPrev = 0, orbDrag = null, orbHits = [], orbEnter = null, orbHovG = -1, orbWidth = null;
+let orbView = { active: new Set(), selLine: null };
+orbSpinBtn.setAttribute("aria-pressed", orbTurn ? "true" : "false");
+
+function orbSize() {
+  const r = orb.getBoundingClientRect();
+  if (!r.width) return;
+  orbW = r.width; orbH = r.height; orbDpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(orbW * orbDpr), h = Math.round(orbH * orbDpr);
+  if (orb.width !== w || orb.height !== h) { orb.width = w; orb.height = h; }
+}
+function orbCamera() {
+  const fit = 0.46 * Math.min(orbW, orbH), dOut = 6;
+  const fOut = fit * Math.sqrt(dOut * dOut - 1);
+  const fIn = Math.max(orbW / 2 / Math.tan(48 * Math.PI / 180), 14 / ORB.EM);
+  return orbCam(cam.yaw, cam.pitch, dOut * (1 - cam.e), fOut + (fIn - fOut) * cam.e, orbW / 2, orbH / 2);
+}
+function orbPill(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+}
+
+function orbDraw(ts) {
+  if (!orbW) { orbSize(); if (!orbW) return; }
+  const cs = getComputedStyle(document.documentElement);
+  const col = (n) => cs.getPropertyValue(n).trim();
+  const ground = col("--ground"), ink = col("--ink"), tlo = parseFloat(col("--tlo")) || 0.7, he = col("--he");
+  const dye = [null];
+  for (let q = 1; q <= 8; q++) dye.push(col("--d" + q));
+  const f5 = "500 " + ORB_FS + "px " + he, f8 = "800 " + ORB_FS + "px " + he;
+  const ctx = octx, dpr = orbDpr, c = orbCamera(), outside = c.d > 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, orb.width, orb.height);
+  if (!orbWidth) orbWidth = words.map((w) => { ctx.font = w.wi === 0 ? f8 : f5; return ctx.measureText(w.t).width; });
+  const sel = orbView.selLine != null && orbView.selLine < S.sPos ? orbView.selLine : null;
+  let enterLine = -1, enterP = 1;
+  if (orbEnter) {
+    enterLine = orbEnter.li; enterP = Math.min(1, Math.max(0, (ts - orbEnter.t0) / 1500));
+    if (enterP >= 1) orbEnter = null;
+  }
+  const present = (li) => li < S.sPos;
+
+  /* threads: the near side faintly, then the stretches whose inner side we see */
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const near = [], far = [];
+  for (let li = 0; li < S.sPos; li++) {
+    const kind = li % 2, idx = li >> 1, on = li === sel, fade = sel != null && !on ? 0.3 : 1;
+    const pin = new Path2D(), pout = new Path2D();
+    let anyOut = false;
+    orbIntervals(kind, idx, present, li === enterLine ? enterP : 1).forEach((iv) => {
+      const steps = Math.max(1, Math.ceil((iv[1] - iv[0]) / 3));
+      let prev = null;
+      for (let q = 0; q <= steps; q++) {
+        const u = iv[0] + (iv[1] - iv[0]) * q / steps;
+        const rp = kind === 0 ? [orbRowLat(idx), -u] : orbRingPoint(idx, u);
+        const pt = orbProject(c, rp[0], rp[1]);
+        if (prev && pt) {
+          if (prev.inner && pt.inner) { pin.moveTo(prev.x, prev.y); pin.lineTo(pt.x, pt.y); }
+          else { pout.moveTo(prev.x, prev.y); pout.lineTo(pt.x, pt.y); anyOut = true; }
+        }
+        prev = pt;
+      }
+    });
+    const color = dye[kind === 0 ? 1 : 7], lw = on ? 2.8 : 1.6;
+    far.push({ path: pin, color: color, lw: lw, a: (on ? 1 : tlo * (kind === 0 ? 1 : 0.8)) * fade });
+    if (anyOut && outside) near.push({ path: pout, color: color, lw: lw, a: (on ? 0.45 : 0.15) * fade });
+  }
+  near.concat(far).forEach((o) => { ctx.globalAlpha = o.a; ctx.strokeStyle = o.color; ctx.lineWidth = o.lw; ctx.stroke(o.path); });
+
+  /* words, each drawn in the tangent plane of the sphere as seen from inside */
+  orbHits = [];
+  const kk = ORB.EM / ORB_FS, pad = 0.16 * ORB_FS, ph = 1.12 * ORB_FS;
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  for (let li = 0; li < S.sPos; li++) {
+    const ws = byLine[li], at = orbAt[li], on = li === sel;
+    for (let k = 0; k < ws.length; k++) {
+      const w = ws[k], a = at[k];
+      if (li === enterLine && a.frac > enterP) continue;
+      const pr = orbProject(c, a.lat, a.lon, true);
+      if (!pr || !pr.inner) continue;
+      const vis = Math.max(0, Math.min(1, (pr.face - 0.08) / 0.3));
+      if (vis < 0.03 || pr.x < -90 || pr.x > orbW + 90 || pr.y < -40 || pr.y > orbH + 40) continue;
+      const hot = !!w.r && orbView.active.has(w.r);
+      const A = kk * pr.ax, B = kk * pr.ay, C = -kk * pr.bx, D = -kk * pr.by, tw = orbWidth[w.g];
+      ctx.setTransform(dpr * A, dpr * B, dpr * C, dpr * D, dpr * pr.x, dpr * pr.y);
+      orbPill(ctx, -tw / 2 - pad, -ph / 2, tw + 2 * pad, ph, 0.25 * ORB_FS);
+      ctx.globalAlpha = vis; ctx.fillStyle = ground; ctx.fill();
+      if (hot) {
+        const rc = dye[hue(w.r)];
+        ctx.globalAlpha = 0.26 * vis; ctx.fillStyle = rc; ctx.fill();
+        ctx.globalAlpha = vis; ctx.strokeStyle = rc; ctx.lineWidth = 0.075 * ORB_FS; ctx.stroke();
+      }
+      ctx.globalAlpha = vis * (sel != null && !on && !hot ? 0.38 : 1);
+      ctx.fillStyle = ink; ctx.font = k === 0 ? f8 : f5;
+      ctx.fillText(w.t, 0, 0.3 * ORB_FS);
+      orbHits.push({ g: w.g, x: pr.x, y: pr.y, hw: (tw / 2 + pad) * Math.hypot(A, B), hh: ph / 2 * Math.hypot(C, D) });
+    }
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalAlpha = 1;
+}
+
+function orbKick() { if (!orbRaf) orbRaf = requestAnimationFrame(orbFrame); }
+function orbPause(ms) { orbHold = performance.now() + ms; clearTimeout(orbWake); orbWake = setTimeout(orbKick, ms + 40); }
+function orbFrame(ts) {
+  orbRaf = 0;
+  const dt = Math.min(80, ts - (orbPrev || ts));
+  orbPrev = ts;
+  let again = false;
+  if (cam.tr) {
+    const p = Math.min(1, Math.max(0, (ts - cam.tr.t0) / cam.tr.dur)), q = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    cam.e = cam.tr.from + (cam.tr.to - cam.tr.from) * q;
+    cam.pitch = cam.tr.p0 + (cam.tr.p1 - cam.tr.p0) * q;
+    if (p >= 1) cam.tr = null; else again = true;
+  } else if (orbTurn && orbSeen && !orbDrag && ts > orbHold) {
+    cam.yaw -= 3.2 * dt / 1000;
+    again = true;
+  }
+  orbDraw(ts);
+  if (orbEnter) again = true;
+  if (again && orbSeen) orbKick(); else orbPrev = 0;
+}
+function orbHit(x, y) {
+  let best = null, bd = 1e9;
+  orbHits.forEach((h) => {
+    const dx = Math.abs(x - h.x), dy = Math.abs(y - h.y);
+    if (dx <= h.hw + 3 && dy <= h.hh + 3 && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = h; }
+  });
+  return best;
+}
+const orbLimit = (p) => { const lim = cam.e > 0.5 ? 68 : 50; return Math.max(-lim, Math.min(lim, p)); };
+
+orb.addEventListener("pointerdown", (e) => {
+  orbDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch, moved: false };
+  try { orb.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+  orbPause(4000);
+});
+orb.addEventListener("pointermove", (e) => {
+  if (orbDrag && orbDrag.id === e.pointerId) {
+    const dx = e.clientX - orbDrag.x, dy = e.clientY - orbDrag.y;
+    if (!orbDrag.moved && Math.abs(dx) + Math.abs(dy) > 5) { orbDrag.moved = true; orb.classList.add("drag"); }
+    if (orbDrag.moved && !cam.tr) {
+      const c = orbCamera(), k = (c.d + 1) / c.f * 180 / Math.PI;
+      cam.yaw = orbDrag.yaw - dx * k; cam.pitch = orbLimit(orbDrag.pitch + dy * k);
+      orbPause(2500); orbKick();
+    }
+    return;
+  }
+  if (e.pointerType === "touch") return;
+  const r = orb.getBoundingClientRect(), h = orbHit(e.clientX - r.left, e.clientY - r.top), g = h ? h.g : -1;
+  orb.classList.toggle("over", !!h);
+  orbPause(1600);
+  if (g !== orbHovG) { orbHovG = g; setHov(h ? { r: words[g].r, li: words[g].li } : null); }
+});
+orb.addEventListener("pointerup", (e) => {
+  const d = orbDrag;
+  orbDrag = null; orb.classList.remove("drag");
+  if (!d || d.id !== e.pointerId || d.moved) return;
+  const r = orb.getBoundingClientRect(), h = orbHit(e.clientX - r.left, e.clientY - r.top);
+  if (h) pickWord(words[h.g]);
+});
+orb.addEventListener("pointercancel", () => { orbDrag = null; orb.classList.remove("drag"); });
+orb.addEventListener("pointerleave", () => { orb.classList.remove("over"); if (orbHovG !== -1) { orbHovG = -1; setHov(null); } });
+orb.addEventListener("keydown", (e) => {
+  if (cam.tr) return;
+  if (e.key === "ArrowLeft") cam.yaw -= 8; else if (e.key === "ArrowRight") cam.yaw += 8;
+  else if (e.key === "ArrowUp") cam.pitch = orbLimit(cam.pitch + 5); else if (e.key === "ArrowDown") cam.pitch = orbLimit(cam.pitch - 5);
+  else return;
+  e.preventDefault(); orbPause(4000); orbKick();
+});
+orbInBtn.addEventListener("click", () => {
+  const to = (cam.tr ? cam.tr.to : cam.e) > 0.5 ? 0 : 1, p1 = to ? 4 : 14;
+  if (reduce) { cam.e = to; cam.pitch = p1; cam.tr = null; }
+  else cam.tr = { from: cam.e, to: to, p0: cam.pitch, p1: p1, t0: performance.now(), dur: 2600 };
+  orbInBtn.setAttribute("aria-pressed", to ? "true" : "false");
+  orbInBtn.textContent = to ? "Step outside" : "Step inside";
+  orb.style.touchAction = to ? "none" : "pan-y";
+  orbKick();
+});
+orbSpinBtn.addEventListener("click", () => {
+  orbTurn = !orbTurn; orbHold = 0;
+  orbSpinBtn.setAttribute("aria-pressed", orbTurn ? "true" : "false");
+  orbKick();
+});
+if (window.IntersectionObserver) new IntersectionObserver((es) => { orbSeen = es[es.length - 1].isIntersecting; if (orbSeen) orbKick(); }).observe(orb);
+if (window.ResizeObserver) new ResizeObserver(() => { orbSize(); orbKick(); }).observe(orb);
+if (window.matchMedia) { const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => { orbKick(); coilKick(); }); }
+if (window.MutationObserver) new MutationObserver(() => { orbKick(); coilKick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- the spiral ---------- */
+const coil = $("coil"), cctx = coil.getContext("2d"), coilInBtn = $("coilIn"), coilSpinBtn = $("coilSpin"), coilOneBtn = $("coilOne");
+const COIL_EM = 0.125, COIL_PITCH = 2.6 * COIL_EM, COIL_TILT = Math.atan(COIL_PITCH / (2 * Math.PI)) * 180 / Math.PI;
+const cv = { t: 3.08, lift: 0, liftTr: null, pitch: 10, e: 0, tr: null, one: false };   // t: where along the spiral we look, in turns
+let coilW = 0, coilH = 0, coilDpr = 1, coilSeen = !window.IntersectionObserver, coilTurn = !reduce;
+let coilHold = 0, coilWake = 0, coilRaf = 0, coilPrev = 0, coilDrag = null, coilHits = [], coilHovG = -1, coilGeo = null, coilShown = -1;
+let coilView = { active: new Set(), selLine: null };
+coilSpinBtn.setAttribute("aria-pressed", coilTurn ? "true" : "false");
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const easeIO = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+function coilSize() {
+  const r = coil.getBoundingClientRect();
+  if (!r.width) return;
+  coilW = r.width; coilH = r.height; coilDpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(coilW * coilDpr), h = Math.round(coilH * coilDpr);
+  if (coil.width !== w || coil.height !== h) { coil.width = w; coil.height = h; }
+}
+function coilCamera() {
+  /* in front: well back, the whole width of the coil in view. inside: standing just within the near wall,
+     looking across, which keeps the far wall at an even size instead of ballooning at the edges */
+  const dOut = 6, dIn = 0.9, fit = Math.min((cv.one ? 0.4 : 0.31) * coilW, 0.5 * coilH);
+  const fOut = fit * Math.sqrt(dOut * dOut - 1), fIn = coilW / 2 / Math.tan(35 * Math.PI / 180);
+  const c = orbCam(-360 * cv.t, cv.pitch, dOut + (dIn - dOut) * cv.e, fOut + (fIn - fOut) * cv.e, coilW / 2, coilH / 2);
+  c.y0 = cv.one ? 0 : -COIL_PITCH * cv.t + cv.lift;
+  return c;
+}
+
+function coilDraw() {
+  if (!coilW) { coilSize(); if (!coilW) return; }
+  const cs = getComputedStyle(document.documentElement);
+  const col = (n) => cs.getPropertyValue(n).trim();
+  const ground = col("--ground"), ink = col("--ink"), tlo = parseFloat(col("--tlo")) || 0.7, he = col("--he");
+  const dye = [null];
+  for (let q = 1; q <= 8; q++) dye.push(col("--d" + q));
+  const f5 = "500 " + ORB_FS + "px " + he, f8 = "800 " + ORB_FS + "px " + he;
+  const ctx = cctx, dpr = coilDpr, c = coilCamera(), outside = c.d > 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, coil.width, coil.height);
+  if (!coilGeo) {
+    /* each word starts at its share of the turn, so that every line starts at the seam */
+    const toDeg = COIL_EM / ORB_FS * 180 / Math.PI, padPx = 0.16 * ORB_FS;
+    coilGeo = words.map((w) => {
+      ctx.font = w.wi === 0 ? f8 : f5;
+      const tw = ctx.measureText(w.t).width, start = 360 * w.li + 360 * w.wi / byLine[w.li].length + 5;
+      return { tw: tw, start: start, mid: start + (tw / 2 + padPx) * toDeg };
+    });
+  }
+  const head = 360 * S.cPos;                        // how far the spiral has been recited, in degrees
+  const sel = coilView.selLine != null && coilView.selLine < S.cPos ? coilView.selLine : null;
+  const cur = Math.max(0, Math.min(NL - 1, Math.floor(cv.t)));
+  const lo = cv.one ? cur : Math.max(0, cur - 8), hi = cv.one ? cur : Math.min(NL - 1, cur + 8);
+  const tilt = cv.one ? 0 : COIL_TILT, yOf = (th) => (cv.one ? 0 : -COIL_PITCH * th / 360);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  /* the seam where every line begins */
+  const sTop = coilProject(c, 0, yOf(360 * lo) + 0.6 * COIL_PITCH, 0), sBot = coilProject(c, 0, yOf(Math.min(head, 360 * (hi + 1))) - 0.4 * COIL_PITCH, 0);
+  if (sTop && sBot) {
+    ctx.globalAlpha = sTop.inner ? 0.3 : 0.1; ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
+    ctx.beginPath(); ctx.moveTo(sTop.x, sTop.y); ctx.lineTo(sBot.x, sBot.y); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  /* the thread, one turn to a line: the near side faintly, then the side we can read */
+  const near = [], far = [];
+  for (let li = lo; li <= hi; li++) {
+    const a0 = 360 * li, a1 = Math.min(360 * (li + 1), head);
+    if (a1 <= a0) break;
+    const on = li === sel, fade = sel != null && !on ? 0.3 : 1, pin = new Path2D(), pout = new Path2D();
+    const steps = Math.max(1, Math.ceil((a1 - a0) / 3));
+    let anyOut = false, prev = null;
+    for (let q = 0; q <= steps; q++) {
+      const th = a0 + (a1 - a0) * q / steps, pt = coilProject(c, -th, yOf(th), 0);
+      if (prev && pt) {
+        if (prev.inner && pt.inner) { pin.moveTo(prev.x, prev.y); pin.lineTo(pt.x, pt.y); }
+        else { pout.moveTo(prev.x, prev.y); pout.lineTo(pt.x, pt.y); anyOut = true; }
+      }
+      prev = pt;
+    }
+    const color = dye[li % 2 === 0 ? 1 : 7], lw = on ? 2.8 : 1.6;
+    far.push({ path: pin, color: color, lw: lw, a: (on ? 1 : tlo) * fade });
+    if (anyOut && outside) near.push({ path: pout, color: color, lw: lw, a: (on ? 0.45 : 0.17) * fade });
+  }
+  near.concat(far).forEach((o) => { ctx.globalAlpha = o.a; ctx.strokeStyle = o.color; ctx.lineWidth = o.lw; ctx.stroke(o.path); });
+
+  /* words, lying along the thread on the inside of the turn */
+  coilHits = [];
+  const kk = COIL_EM / ORB_FS, pad = 0.16 * ORB_FS, ph = 1.12 * ORB_FS;
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  for (let li = lo; li <= hi; li++) {
+    const ws = byLine[li], on = li === sel;
+    for (let k = 0; k < ws.length; k++) {
+      const w = ws[k], g = coilGeo[w.g];
+      if (g.start >= head) break;
+      const pr = coilProject(c, -g.mid, yOf(g.mid), tilt, true);
+      if (!pr || !pr.inner) continue;
+      const vis = clamp01((pr.face - 0.08) / 0.3);
+      if (vis < 0.03 || pr.x < -160 || pr.x > coilW + 160 || pr.y < -60 || pr.y > coilH + 60) continue;
+      const hot = !!w.r && coilView.active.has(w.r);
+      const A = kk * pr.ax, B = kk * pr.ay, C = -kk * pr.bx, D = -kk * pr.by;
+      ctx.setTransform(dpr * A, dpr * B, dpr * C, dpr * D, dpr * pr.x, dpr * pr.y);
+      orbPill(ctx, -g.tw / 2 - pad, -ph / 2, g.tw + 2 * pad, ph, 0.25 * ORB_FS);
+      ctx.globalAlpha = vis; ctx.fillStyle = ground; ctx.fill();
+      if (hot) {
+        const rc = dye[hue(w.r)];
+        ctx.globalAlpha = 0.26 * vis; ctx.fillStyle = rc; ctx.fill();
+        ctx.globalAlpha = vis; ctx.strokeStyle = rc; ctx.lineWidth = 0.075 * ORB_FS; ctx.stroke();
+      }
+      ctx.globalAlpha = vis * (sel != null && !on && !hot ? 0.38 : 1);
+      ctx.fillStyle = ink; ctx.font = k === 0 ? f8 : f5;
+      ctx.fillText(w.t, 0, 0.3 * ORB_FS);
+      coilHits.push({ g: w.g, x: pr.x, y: pr.y, hw: (g.tw / 2 + pad) * Math.hypot(A, B), hh: ph / 2 * Math.hypot(C, D) });
+    }
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalAlpha = 1;
+  if (!cv.one) {                                   // the coil runs on past the top and bottom of the view
+    const fh = 0.13 * coilH;
+    ctx.globalCompositeOperation = "destination-out";
+    let gr = ctx.createLinearGradient(0, 0, 0, fh);
+    gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, coilW, fh);
+    gr = ctx.createLinearGradient(0, coilH - fh, 0, coilH);
+    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,1)");
+    ctx.fillStyle = gr; ctx.fillRect(0, coilH - fh, coilW, fh);
+    ctx.globalCompositeOperation = "source-over";
+  }
+}
+
+function coilKick() { if (!coilRaf) coilRaf = requestAnimationFrame(coilFrame); }
+function coilPause(ms) { coilHold = performance.now() + ms; clearTimeout(coilWake); coilWake = setTimeout(coilKick, ms + 40); }
+/* move n lines up or down the coil without turning: the view keeps its bearing and glides */
+function coilRows(n, dur) {
+  const t1 = Math.max(0, Math.min(NL, cv.t + n));
+  if (!cv.one) { cv.lift += COIL_PITCH * (t1 - cv.t); cv.liftTr = { from: cv.lift, t0: performance.now(), dur: reduce ? 1 : dur }; }
+  cv.t = t1;
+}
+function coilFrame(ts) {
+  coilRaf = 0;
+  const dt = Math.min(80, ts - (coilPrev || ts));
+  coilPrev = ts;
+  let again = false;
+  if (cv.tr) {
+    const p = clamp01((ts - cv.tr.t0) / cv.tr.dur), q = easeIO(p);
+    cv.e = cv.tr.from + (cv.tr.to - cv.tr.from) * q;
+    cv.pitch = cv.tr.p0 + (cv.tr.p1 - cv.tr.p0) * q;
+    if (p >= 1) cv.tr = null; else again = true;
+  }
+  if (cv.liftTr) {
+    const p = clamp01((ts - cv.liftTr.t0) / cv.liftTr.dur);
+    cv.lift = cv.liftTr.from * (1 - easeIO(p));
+    if (p >= 1) { cv.lift = 0; cv.liftTr = null; } else again = true;
+  }
+  if (S.playing === "c" && !reduce) {              // reciting: one full turn to a line, and the view turns with it
+    S.cPos = Math.min(NL, S.cPos + dt / 6500);
+    cv.t = Math.max(0, S.cPos - 0.07);
+    again = true;
+    if (S.cPos >= NL) { stopPlay(); coilShown = -1; render(); }
+    else if (Math.floor(S.cPos) !== coilShown) { coilShown = Math.floor(S.cPos); render(); }
+  } else if (coilTurn && coilSeen && !coilDrag && ts > coilHold && !cv.tr && !cv.liftTr && S.playing !== "c") {
+    cv.t += 0.035 * dt / 1000;
+    if (cv.t >= Math.max(0.3, Math.min(NL, S.cPos) - 0.05)) { if (cv.t >= 1) coilRows(-Math.floor(cv.t), 2200); else cv.t = 0; }
+    again = true;
+  }
+  coilDraw();
+  if (again && coilSeen) coilKick(); else coilPrev = 0;
+}
+function coilHit(x, y) {
+  let best = null, bd = 1e9;
+  coilHits.forEach((h) => {
+    const dx = Math.abs(x - h.x), dy = Math.abs(y - h.y);
+    if (dx <= h.hw + 3 && dy <= h.hh + 3 && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = h; }
+  });
+  return best;
+}
+
+coil.addEventListener("pointerdown", (e) => {
+  coilDrag = { id: e.pointerId, x: e.clientX, t: cv.t, moved: false };
+  try { coil.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+  coilPause(4000);
+});
+coil.addEventListener("pointermove", (e) => {
+  if (coilDrag && coilDrag.id === e.pointerId) {
+    const dx = e.clientX - coilDrag.x;
+    if (!coilDrag.moved && Math.abs(dx) > 5) {
+      coilDrag.moved = true; coil.classList.add("drag");
+      if (S.playing === "c") { stopPlay(); render(); }
+    }
+    if (coilDrag.moved && !cv.tr) {
+      const c = coilCamera();
+      cv.t = Math.max(0, Math.min(NL, coilDrag.t + dx * (c.d + 1) / c.f / (2 * Math.PI)));
+      coilPause(2500); coilKick();
+    }
+    return;
+  }
+  if (e.pointerType === "touch") return;
+  const r = coil.getBoundingClientRect(), h = coilHit(e.clientX - r.left, e.clientY - r.top), g = h ? h.g : -1;
+  coil.classList.toggle("over", !!h);
+  coilPause(1600);
+  if (g !== coilHovG) { coilHovG = g; setHov(h ? { r: words[g].r, li: words[g].li } : null); }
+});
+coil.addEventListener("pointerup", (e) => {
+  const d = coilDrag;
+  coilDrag = null; coil.classList.remove("drag");
+  if (!d || d.id !== e.pointerId || d.moved) return;
+  const r = coil.getBoundingClientRect(), h = coilHit(e.clientX - r.left, e.clientY - r.top);
+  if (h) pickWord(words[h.g]);
+});
+coil.addEventListener("pointercancel", () => { coilDrag = null; coil.classList.remove("drag"); });
+coil.addEventListener("pointerleave", () => { coil.classList.remove("over"); if (coilHovG !== -1) { coilHovG = -1; setHov(null); } });
+coil.addEventListener("keydown", (e) => {
+  if (cv.tr) return;
+  if (e.key === "ArrowLeft") cv.t = Math.min(NL, cv.t + 8 / 360); else if (e.key === "ArrowRight") cv.t = Math.max(0, cv.t - 8 / 360);
+  else if (e.key === "ArrowDown") coilRows(1, 450); else if (e.key === "ArrowUp") coilRows(-1, 450);
+  else return;
+  e.preventDefault();
+  if (S.playing === "c") { stopPlay(); render(); }
+  coilPause(4000); coilKick();
+});
+coilInBtn.addEventListener("click", () => {
+  const to = (cv.tr ? cv.tr.to : cv.e) > 0.5 ? 0 : 1, p1 = to ? 0 : 10;
+  if (reduce) { cv.e = to; cv.pitch = p1; cv.tr = null; }
+  else cv.tr = { from: cv.e, to: to, p0: cv.pitch, p1: p1, t0: performance.now(), dur: 2600 };
+  coilInBtn.setAttribute("aria-pressed", to ? "true" : "false");
+  coilInBtn.textContent = to ? "Step outside" : "Step inside";
+  coilKick();
+});
+coilSpinBtn.addEventListener("click", () => {
+  coilTurn = !coilTurn; coilHold = 0;
+  coilSpinBtn.setAttribute("aria-pressed", coilTurn ? "true" : "false");
+  coilKick();
+});
+coilOneBtn.addEventListener("click", () => {
+  cv.one = !cv.one; cv.lift = 0; cv.liftTr = null;
+  coilOneBtn.setAttribute("aria-pressed", cv.one ? "true" : "false");
+  coilKick();
+});
+if (window.IntersectionObserver) new IntersectionObserver((es) => { coilSeen = es[es.length - 1].isIntersecting; if (coilSeen) coilKick(); }).observe(coil);
+if (window.ResizeObserver) new ResizeObserver(() => { coilSize(); coilKick(); }).observe(coil);
+
+/* ---------- reader card ---------- */
+const rdHint = $("rdHint"), rdVerse = $("rdVerse"), rdRoot = $("rdRoot"), rdClear = $("rdClear");
+let cardRootShown = null;
+$("rdStat").textContent = words.filter((w) => w.r).length + " of the " + N + " words share a root with another word in the prayer.";
+
+function renderCard(root, li) {
+  const hasV = li != null, hasR = !!root;
+  rdHint.hidden = hasV || hasR;
+  rdVerse.hidden = !hasV; rdRoot.hidden = !hasR;
+  rdClear.hidden = !(S.pins.size || S.line != null);
+  if (hasV) {
+    $("rdRef").textContent = LINES[li].ref + (li >= 2 && li <= 22 ? " · " + byLine[li][0].t.charAt(0) : "");
+    $("rdDir").textContent = "Line " + (li + 1) + " of " + NL + (li % 2 ? " · down" : " · across");
+    $("rdHe").textContent = byLine[li].map((w) => w.t).join(" ");
+    $("rdEn").textContent = LINES[li].en;
+  }
+  if (hasR && cardRootShown !== root) {
+    cardRootShown = root;
+    const ws = fam[root], n = ws.length;
+    rdRoot.dataset.h = hue(root);
+    $("rdLabel").textContent = ROOTS[root][0];
+    $("rdGloss").textContent = ROOTS[root][1];
+    $("rdCount").textContent = n === 2 ? "twice" : n + " times";
+    const strip = $("rdStrip"); strip.textContent = "";
+    for (let l = 0; l < NL; l++) {
+      const cnt = ws.filter((w) => w.li === l).length;
+      const cell = document.createElement("span");
+      cell.textContent = l >= 2 && l <= 22 ? byLine[l][0].t.charAt(0) : "·";
+      const pips = document.createElement("i");
+      for (let q = 0; q < cnt; q++) pips.appendChild(document.createElement("b"));
+      cell.appendChild(pips);
+      if (cnt) cell.className = "on";
+      strip.appendChild(cell);
+    }
+    const forms = new Map();
+    ws.forEach((w) => forms.set(w.t, (forms.get(w.t) || 0) + 1));
+    $("rdForms").textContent = Array.from(forms, (e) => (e[1] > 1 ? e[0] + " ×" + e[1] : e[0])).join(" · ");
+  }
+}
+
+/* ---------- one render for everything ---------- */
+const tRange = $("tRange"), tOut = $("tOut"), tPlay = $("tPlay"), tPlayLbl = $("tPlayLbl");
+const wRange = $("wRange"), wOut = $("wOut"), wPlay = $("wPlay"), wPlayLbl = $("wPlayLbl");
+const sRange = $("sRange"), sOut = $("sOut"), sPlay = $("sPlay"), sPlayLbl = $("sPlayLbl");
+const cRange = $("cRange"), cOut = $("cOut"), cPlay = $("cPlay"), cPlayLbl = $("cPlayLbl");
+tRange.max = N; wRange.max = NL; sRange.max = NL; cRange.max = NL;
+
+function render() {
+  const hov = S.hov;
+  const active = new Set(S.pins);
+  if (hov && hov.r) active.add(hov.r);
+  let pinned = null;
+  if (S.focus && S.pins.has(S.focus)) pinned = S.focus; else S.pins.forEach((k) => { pinned = k; });
+  const cardRoot = (hov && hov.r) || pinned;
+  const selLine = hov && hov.li != null ? hov.li : S.line;
+  let playLine = null;
+  if (S.playing === "t" && S.tPos > 0) playLine = words[S.tPos - 1].li;
+  if (S.playing === "w" && S.wPos > 0) playLine = S.wPos - 1;
+  if (S.playing === "s" && S.sPos > 0) playLine = S.sPos - 1;
+  if (S.playing === "c") playLine = Math.min(NL - 1, Math.floor(S.cPos));
+  const cardLine = selLine != null ? selLine : playLine;
+
+  const said = S.playing === "t" && S.tPos > 0 ? words[S.tPos - 1].r : null;
+  back.classList.toggle("dimmed", active.size > 0);
+  segs.forEach((s) => {
+    const vis = s.b.g < S.tPos || s.k === said, on = vis && (active.has(s.k) || s.k === said);
+    s.back.style.display = vis ? "" : "none"; s.hit.style.display = vis ? "" : "none";
+    s.back.classList.toggle("on", on);
+    s.front.style.display = on ? "" : "none";
+    if (!vis) s.back.classList.remove("enter"); else if (!s.vis && S.playing === "t") s.back.classList.add("enter");
+    s.vis = vis;
+  });
+  words.forEach((w) => {
+    const c = w.el.classList;
+    c.toggle("hot", !!w.r && (active.has(w.r) || w.r === said));
+    c.toggle("unsaid", w.g >= S.tPos);
+    c.toggle("now", S.playing === "t" && w.g === S.tPos - 1);
+  });
+  lineEls.forEach((ln, li) => ln.classList.toggle("cur", li === cardLine));
+  chips.forEach((b) => {
+    b.setAttribute("aria-pressed", S.pins.has(b.dataset.r) ? "true" : "false");
+    b.classList.toggle("hov", !!(hov && hov.r === b.dataset.r));
+  });
+  renderWeave(active, selLine);
+  orbView = { active: active, selLine: selLine };
+  orbKick();
+  coilView = orbView;
+  coilKick();
+  renderCard(cardRoot, cardLine);
+
+  tRange.value = S.tPos; wRange.value = S.wPos; sRange.value = S.sPos; cRange.value = Math.floor(S.cPos + 1e-9);
+  const cWhole = Math.abs(S.cPos - Math.round(S.cPos)) < 1e-6;
+  cOut.textContent = S.cPos >= NL ? "All " + NL + " lines" : S.cPos <= 0 ? "Nothing recited yet"
+    : (S.playing === "c" || !cWhole) ? "Line " + Math.min(NL, Math.floor(S.cPos) + 1) + " of " + NL : Math.round(S.cPos) + " of " + NL + " lines";
+  cPlay.setAttribute("aria-pressed", S.playing === "c" ? "true" : "false");
+  cPlayLbl.textContent = S.playing === "c" ? "Pause" : S.cPos > 0 && S.cPos < NL ? "Resume" : "Recite around the spiral";
+  sOut.textContent = S.sPos >= NL ? "All " + NL + " lines wound" : S.sPos === 0 ? "Nothing wound yet" : S.sPos + " of " + NL + " lines";
+  sPlay.setAttribute("aria-pressed", S.playing === "s" ? "true" : "false");
+  sPlayLbl.textContent = S.playing === "s" ? "Pause" : S.sPos > 0 && S.sPos < NL ? "Resume" : "Wind line by line";
+  tOut.textContent = S.tPos >= N ? "All " + NL + " lines" : S.tPos === 0 ? "Not yet begun" : "Line " + (words[S.tPos - 1].li + 1) + " of " + NL;
+  wOut.textContent = S.wPos >= NL ? "All " + NL + " lines woven" : S.wPos === 0 ? "Bare loom" : S.wPos + " of " + NL + " lines";
+  tPlay.setAttribute("aria-pressed", S.playing === "t" ? "true" : "false");
+  wPlay.setAttribute("aria-pressed", S.playing === "w" ? "true" : "false");
+  tPlayLbl.textContent = S.playing === "t" ? "Pause" : S.tPos > 0 && S.tPos < N ? "Resume" : "Recite slowly";
+  wPlayLbl.textContent = S.playing === "w" ? "Pause" : S.wPos > 0 && S.wPos < NL ? "Resume" : "Weave line by line";
+}
+
+/* ---------- picking and hovering ---------- */
+let hovTimer = 0;
+function setHov(h) {
+  clearTimeout(hovTimer);
+  hovTimer = setTimeout(() => { S.hov = h; render(); }, h ? 35 : 90);
+}
+function togglePin(k) {
+  stopPlay();
+  if (S.pins.has(k)) { S.pins.delete(k); if (S.focus === k) S.focus = null; }
+  else { S.pins.add(k); S.focus = k; }
+  render();
+}
+function pickWord(w) {
+  stopPlay();
+  if (w.r) {
+    if (S.pins.has(w.r) && S.line === w.li) { S.pins.delete(w.r); if (S.focus === w.r) S.focus = null; S.line = null; }
+    else { S.pins.add(w.r); S.focus = w.r; S.line = w.li; }
+  } else {
+    S.line = S.line === w.li ? null : w.li;
+  }
+  render();
+}
+function clearAll() { S.pins.clear(); S.focus = null; S.line = null; S.hov = null; render(); }
+
+psalm.addEventListener("pointerover", (e) => {
+  if (e.pointerType === "touch") return;
+  const el = e.target.closest(".w");
+  if (el) { const w = words[+el.dataset.g]; setHov({ r: w.r, li: w.li }); }
+});
+psalm.addEventListener("pointerout", (e) => { if (e.pointerType !== "touch" && e.target.closest(".w")) setHov(null); });
+psalm.addEventListener("click", (e) => { const el = e.target.closest(".w"); if (el) pickWord(words[+el.dataset.g]); });
+back.addEventListener("pointerover", (e) => { if (e.pointerType === "touch") return; const k = e.target.getAttribute("data-r"); if (k) setHov({ r: k, li: null }); });
+back.addEventListener("pointerout", (e) => { if (e.pointerType !== "touch" && e.target.getAttribute("data-r")) setHov(null); });
+back.addEventListener("click", (e) => { const k = e.target.getAttribute("data-r"); if (k) togglePin(k); });
+
+loom.addEventListener("pointerover", (e) => {
+  if (e.pointerType === "touch") return;
+  const b = e.target.closest(".bw");
+  if (b) { const w = words[+b.getAttribute("data-g")]; setHov({ r: w.r, li: w.li }); return; }
+  const h = e.target.closest(".thit");
+  if (h) setHov({ r: null, li: +h.getAttribute("data-l") });
+});
+loom.addEventListener("pointerout", (e) => { if (e.pointerType !== "touch" && e.target.closest(".bw,.thit")) setHov(null); });
+loom.addEventListener("click", (e) => {
+  const b = e.target.closest(".bw");
+  if (b) { pickWord(words[+b.getAttribute("data-g")]); return; }
+  const h = e.target.closest(".thit");
+  if (h) { stopPlay(); const li = +h.getAttribute("data-l"); S.line = S.line === li ? null : li; render(); }
+});
+rdClear.addEventListener("click", clearAll);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { stopPlay(); clearAll(); } });
+
+/* ---------- reciting and weaving, step by step ---------- */
+let timer = 0;
+function stopPlay() { clearTimeout(timer); if (S.playing) { S.playing = null; } }
+function keepInView(el) {
+  const r = el.getBoundingClientRect(), vh = window.innerHeight || 700;
+  if (r.top < 60 || r.bottom > vh - 190) el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+}
+function tickT() {
+  if (S.playing !== "t") return;
+  S.tPos++;
+  const w = words[S.tPos - 1];
+  render();
+  keepInView(lineEls[w.li]);
+  if (S.tPos >= N) { stopPlay(); render(); return; }
+  timer = setTimeout(tickT, (w.r ? 520 : 300) + (words[S.tPos].li !== w.li ? 520 : 0));
+}
+function tickW() {
+  if (S.playing !== "w" || !WV) return;
+  S.wPos++;
+  const th = WV.threads[S.wPos - 1];
+  render();
+  th.line.classList.add("enter"); th.beads.classList.add("enter");
+  setTimeout(() => { th.line.classList.remove("enter"); th.beads.classList.remove("enter"); }, 1600);
+  if (S.wPos >= NL) { timer = setTimeout(() => { stopPlay(); render(); }, 1400); return; }
+  timer = setTimeout(tickW, 1700);
+}
+tPlay.addEventListener("click", () => {
+  if (S.playing === "t") { stopPlay(); render(); return; }
+  stopPlay(); S.hov = null;
+  if (S.tPos >= N) S.tPos = 0;
+  S.playing = "t"; render();
+  timer = setTimeout(tickT, 350);
+});
+wPlay.addEventListener("click", () => {
+  if (S.playing === "w") { stopPlay(); render(); return; }
+  stopPlay(); S.hov = null;
+  if (S.wPos >= NL) S.wPos = 0;
+  S.playing = "w"; render();
+  keepInView(loomwrap);
+  timer = setTimeout(tickW, 500);
+});
+function tickC() {                                   // reduced motion: one line at a time, no travelling
+  if (S.playing !== "c") return;
+  S.cPos = Math.min(NL, Math.floor(S.cPos) + 1);
+  cv.t = Math.max(0, S.cPos - 0.5);
+  render();
+  if (S.cPos >= NL) { stopPlay(); render(); return; }
+  timer = setTimeout(tickC, 1600);
+}
+cPlay.addEventListener("click", () => {
+  if (S.playing === "c") { stopPlay(); render(); return; }
+  stopPlay(); S.hov = null;
+  if (S.cPos >= NL) S.cPos = 0;
+  cv.lift = 0; cv.liftTr = null; coilShown = -1;
+  S.playing = "c"; render();
+  keepInView(coil);
+  if (reduce) timer = setTimeout(tickC, 600); else coilKick();
+});
+cRange.addEventListener("input", () => {
+  stopPlay(); S.cPos = +cRange.value;
+  cv.t = Math.max(0, Math.min(NL, S.cPos - 0.6)); cv.lift = 0; cv.liftTr = null;
+  render();
+});
+function tickS() {
+  if (S.playing !== "s") return;
+  S.sPos++;
+  orbEnter = reduce ? null : { li: S.sPos - 1, t0: performance.now() };
+  render();
+  if (S.sPos >= NL) { timer = setTimeout(() => { stopPlay(); render(); }, 1500); return; }
+  timer = setTimeout(tickS, 1700);
+}
+sPlay.addEventListener("click", () => {
+  if (S.playing === "s") { stopPlay(); render(); return; }
+  stopPlay(); S.hov = null;
+  if (S.sPos >= NL) S.sPos = 0;
+  S.playing = "s"; render();
+  keepInView(orb);
+  timer = setTimeout(tickS, 500);
+});
+sRange.addEventListener("input", () => { stopPlay(); orbEnter = null; S.sPos = +sRange.value; render(); });
+tRange.addEventListener("input", () => { stopPlay(); S.tPos = +tRange.value; render(); });
+wRange.addEventListener("input", () => { stopPlay(); S.wPos = +wRange.value; render(); });
+
+const zoomBtn = $("zoomBtn");
+zoomBtn.addEventListener("click", () => {
+  const z = loomwrap.classList.toggle("zoom");
+  zoomBtn.setAttribute("aria-pressed", z ? "true" : "false");
+  zoomBtn.textContent = z ? "Fit to width" : "Enlarge";
+  if (z) loomwrap.scrollLeft = loomwrap.scrollWidth;
+});
+
+/* ---------- start ---------- */
+function relayout() { fitPsalm(); layoutThreads(); }
+relayout(); render();
+let weaveFace = -1;
+function faceWidth() {
+  const p = svgEl("text", { "class": "bt", x: 0, y: 0 }, loom);
+  p.textContent = "וממשלתך אשרי הללוי־ה";
+  let len = 0;
+  try { len = p.getComputedTextLength(); } catch (e) { len = 0; }
+  loom.removeChild(p);
+  return Math.round(len * 4);
+}
+function settle() {
+  relayout();
+  const face = faceWidth();
+  if (!WV || face !== weaveFace) { weaveFace = face; buildWeave(); orbWidth = null; coilGeo = null; }
+  orbSize(); coilSize();
+  render();
+}
+if (document.fonts && document.fonts.load) {
+  const wait = new Promise((res) => setTimeout(res, 2500));
+  const load = Promise.all([document.fonts.load('500 16px "Frank Ruhl Libre"', "אבג"), document.fonts.load('800 16px "Frank Ruhl Libre"', "אבג")]).catch(() => {});
+  Promise.race([load, wait]).then(settle);
+  document.fonts.addEventListener("loadingdone", () => { requestAnimationFrame(settle); });
+} else {
+  settle();
+}
+if (window.ResizeObserver) {
+  let raf = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(relayout); }).observe(pw);
+} else {
+  window.addEventListener("resize", relayout);
+}
+})();
+</script>
+</body>
+</html>
